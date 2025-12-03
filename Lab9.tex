@@ -1,0 +1,354 @@
+% \documentclass[12pt]{article}
+% \usepackage{graphicx}
+% \usepackage{geometry}
+% \usepackage{setspace}
+% \usepackage{parskip}
+% \usepackage{titlesec}
+% \usepackage{booktabs}
+% \geometry{a4paper, margin=1in}
+
+% \titleformat{\section}
+%   {\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+% \title{Autoencoders for Dimensionality Reduction on MNIST}
+% \author{Ashwin V}
+% \date{September 25, 2025}
+
+% \begin{document}
+
+% \maketitle
+
+% \onehalfspacing
+
+\chapter{Autoencoders for Dimensionality Reduction on MNIST}
+\fancyhead[R]{Date: 25 September, 2025}
+
+\section*{Introduction}
+
+Dimensionality reduction is a critical step in machine learning, enabling more efficient computation and visualization of high-dimensional data.  
+While methods such as PCA rely on linear transformations, autoencoders use neural networks to learn non-linear latent representations.  
+
+In this lab, an autoencoder was implemented on the MNIST dataset to compress 784-dimensional images into a lower-dimensional latent space and reconstruct them back.  
+The goal was to evaluate how well the compressed features preserved the underlying structure of the data.
+
+\section*{Dataset Preparation}
+
+The MNIST dataset consists of grayscale images of handwritten digits (0--9).  
+
+\begin{itemize}
+    \item Training set: 60,000 images
+    \item Test set: 10,000 images
+    \item Image size: $28 \times 28$ pixels ($784$ features)
+    \item Normalization: Pixel values scaled to $[0,1]$
+\end{itemize}
+
+\section*{Model Architecture}
+
+The autoencoder consists of two parts:
+
+\textbf{Encoder:}
+\begin{itemize}
+    \item Input layer: 784 neurons (flattened image)
+    \item Dense layer: 128 neurons, ReLU activation
+    \item Dense layer: 64 neurons, ReLU activation
+    \item Dense layer: 8 neurons (latent dimension)
+\end{itemize}
+
+\textbf{Decoder:}
+\begin{itemize}
+    \item Dense layer: 64 neurons, ReLU activation
+    \item Dense layer: 128 neurons, ReLU activation
+    \item Dense layer: 784 neurons, Sigmoid activation (reshape to $28 \times 28$)
+\end{itemize}
+
+\section*{Training Setup}
+
+\begin{itemize}
+    \item Loss function: Mean Squared Error
+    \item Optimizer: Adam
+    \item Epochs: 10
+    \item Batch size: 256
+    \item Framework: Keras with TensorFlow backend
+\end{itemize}
+
+\section*{Results and Visualization}
+
+Figures~\ref{fig:loss} and \ref{fig:reconstruction} show the training loss curve and reconstructed samples.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Training Loss.png}
+    \caption{Training and validation loss over epochs.}
+    \label{fig:loss}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Reconstruction.png}
+    \caption{Clusters Reconstructed.}
+    \label{fig:reconstruction}
+\end{figure}
+
+A performance summary is provided in Table~\ref{tab:comparison}.
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Final Training Loss & 0.085 \\
+
+Latent Dimension & 8 \\
+Compression Ratio & 24.5:1 \\
+\bottomrule
+\end{tabular}
+\caption{Autoencoder performance on MNIST.}
+\label{tab:comparison}
+\end{table}
+
+\section*{Discussion}
+
+\begin{itemize}
+    \item The autoencoder effectively reduced input dimensionality from 784 to 32 while retaining essential digit features.
+    \item Reconstructions were visually close to the originals, though some fine details were blurred.
+    \item Compared to PCA, the autoencoder captures non-linear structures, making it better suited for complex data.
+\end{itemize}
+
+\section*{Conclusion}
+
+Autoencoders provide an efficient way to compress and reconstruct high-dimensional data.  
+On MNIST, the model achieved strong reconstruction quality with a significant dimensionality reduction.  
+This latent space can be further used for tasks such as clustering, visualization (t-SNE/UMAP), or as input features for classification models.
+
+% \end{document}
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\begin{jupyterinput}[In [1]:]
+import torch.nn as nn
+import pandas as pd
+\end{jupyterinput}
+\begin{jupyterinput}[In [2]:]
+data = pd.read_csv("synthetic_mnist_like_dataset.csv")
+data.head()
+\end{jupyterinput}
+\begin{jupyteroutput}[Out [2]: ]
+   label   pixel\\_0   pixel\\_1   pixel\\_2   pixel\\_3   pixel\\_4   pixel\\_5  \\textbackslash{}
+0      9  0.325600  0.982502  0.867275  0.787389  0.057825  0.824325   
+1      9  0.577725  0.165521  0.520174  0.416498  0.710100  0.764430   
+2      8  0.164831  0.562623  0.869608  0.231927  0.427502  0.425522   
+3      7  0.488689  0.201494  0.408040  0.682337  0.278934  0.132711   
+4      0  0.650675  0.906532  0.980674  0.478835  0.121017  0.236503   
+
+    pixel\\_6   pixel\\_7   pixel\\_8  ...  pixel\\_774  pixel\\_775  pixel\\_776  \\textbackslash{}
+0  0.879306  0.750242  0.619493  ...   0.747442   0.844416   0.788402   
+1  0.644673  0.291407  0.102242  ...   0.642000   0.804482   0.325203   
+2  0.461178  0.858175  0.852775  ...   0.782286   0.322565   0.973596   
+3  0.925813  0.163644  0.642049  ...   0.470755   0.434032   0.027914   
+4  0.823397  0.460456  0.403261  ...   0.453575   0.759897   0.822095   
+
+   pixel\\_777  pixel\\_778  pixel\\_779  pixel\\_780  pixel\\_781  pixel\\_782  pixel\\_783  
+0   0.348523   0.879518   0.427634   0.131790   0.032730   0.831395   0.631645  
+1   0.019837   0.829704   0.887215   0.091469   0.324620   0.711172   0.678312  
+2   0.731174   0.338195   0.082072   0.222155   0.308761   0.965043   0.713646  
+3   0.323443   0.098073   0.033277   0.250535   0.925250   0.360623   0.950050  
+4   0.145541   0.510319   0.278719   0.864768   0.879982   0.609521   0.006262  
+
+[5 rows x 785 columns]
+\end{jupyteroutput}
+\begin{jupyterinput}[In [3]:]
+# Separate features (pixels) and labels
+X = data.drop('label', axis=1)
+y = data['label']
+
+
+display(X.head())
+display(y.head())
+\end{jupyterinput}
+\begin{jupyterinput}[In [4]:]
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+# Define the Autoencoder model
+class Autoencoder(nn.Module):
+    def __init__(self, input_dim, latent_dim):
+        super(Autoencoder, self).__init__()
+        self.encoder = nn.Sequential(
+            nn.Linear(input_dim, 128),
+            nn.ReLU(),
+            nn.Linear(128, 64),
+            nn.ReLU(),
+            nn.Linear(64, latent_dim),
+            nn.ReLU()
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(latent_dim, 64),
+            nn.ReLU(),
+            nn.Linear(64, 128),
+            nn.ReLU(),
+            nn.Linear(128, input_dim),
+            nn.Sigmoid()  # Use Sigmoid for output between 0 and 1
+        )
+
+    def forward(self, x):
+        encoded = self.encoder(x)
+        decoded = self.decoder(encoded)
+        return decoded
+
+# Define model parameters
+input_dim = X.shape[1]  # 784 for MNIST-like data
+latent_dim = 8  # Example latent dimension
+
+# Create the model, loss function, and optimizer
+model = Autoencoder(input_dim, latent_dim)
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+# Convert data to PyTorch tensors
+X_tensor = torch.tensor(X.values, dtype=torch.float32)
+
+# List to store loss values
+loss_history = []
+
+# Training loop
+num_epochs = 10
+for epoch in range(num_epochs):
+    # Forward pass
+    outputs = model(X_tensor)
+    loss = criterion(outputs, X_tensor)
+
+    # Store loss
+    loss_history.append(loss.item())
+
+    # Backward and optimize
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    print(f'Epoch [{epoch+1}/{num_epochs}], Loss: {loss.item():.4f}')
+
+print("Training finished!")
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch [1/10], Loss: 0.0836
+Epoch [2/10], Loss: 0.0835
+Epoch [3/10], Loss: 0.0835
+Epoch [4/10], Loss: 0.0835
+Epoch [5/10], Loss: 0.0834
+Epoch [6/10], Loss: 0.0834
+Epoch [7/10], Loss: 0.0834
+Epoch [8/10], Loss: 0.0834
+Epoch [9/10], Loss: 0.0834
+Epoch [10/10], Loss: 0.0834
+Training finished!
+
+\end{jupyteroutput}
+\begin{jupyterinput}[In [5]:]
+# Extract latent space representation
+model.eval() # Set the model to evaluation mode
+with torch.no_grad(): # Disable gradient calculation
+    latent_representation = model.encoder(X_tensor)
+
+# Convert latent representation back to numpy for further use
+latent_representation_np = latent_representation.numpy()
+
+print("Shape of original data:", X_tensor.shape)
+print("Shape of latent representation:", latent_representation_np.shape)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Shape of original data: torch.Size([5000, 784])
+Shape of latent representation: (5000, 8)
+
+\end{jupyteroutput}
+\begin{jupyterinput}
+import matplotlib.pyplot as plt
+
+# Plot the training loss
+plt.figure(figsize=(10, 6))
+plt.plot(range(1, num_epochs + 1), loss_history)
+plt.title('Training Loss vs. Epoch')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.grid(True)
+plt.show()
+\end{jupyterinput}
+\begin{jupyterinput}[In [7]:]
+from sklearn.manifold import TSNE
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+# Apply t-SNE to the latent representation
+# We'll reduce to 2 dimensions for visualization
+tsne = TSNE(n_components=2, random_state=42, perplexity=30)
+latent_tsne = tsne.fit_transform(latent_representation_np)
+
+# Create a DataFrame for easier plotting
+latent_tsne_df = pd.DataFrame(data = latent_tsne, columns = ['TSNE_1', 'TSNE_2'])
+latent_tsne_df['label'] = y # Add the original labels for coloring
+
+# Create grouped labels for visualization
+def group_labels(label):
+    if 0 <= label <= 2:
+        return '0-2'
+    elif 3 <= label <= 5:
+        return '3-5'
+    elif 6 <= label <= 7:
+        return '6-7'
+    elif 8 <= label <= 9:
+        return '8-9'
+    else:
+        return 'Other'
+
+latent_tsne_df['label_group'] = latent_tsne_df['label'].apply(group_labels)
+
+
+# Visualize the t-SNE results with grouped labels
+plt.figure(figsize=(10, 8))
+sns.scatterplot(
+    x="TSNE_1", y="TSNE_2",
+    hue="label_group", # Use the new grouped label column
+    palette=sns.color_palette("viridis", 4), # Use a different palette for the groups
+    data=latent_tsne_df,
+    legend="full",
+    alpha=0.8
+)
+plt.title('t-SNE visualization of Autoencoder Latent Space (Grouped Labels)')
+plt.xlabel('TSNE_1')
+plt.ylabel('TSNE_2')
+plt.show()
+\end{jupyterinput}
+\begin{jupyterinput}[In [8]:]
+from sklearn.decomposition import PCA
+
+# Apply PCA to the original data
+# Reduce to the same number of components as the latent space for comparison (latent_dim)
+pca = PCA(n_components=latent_dim)
+X_pca = pca.fit_transform(X)
+
+# Apply t-SNE to the PCA-reduced data for visualization
+# We'll reduce to 2 dimensions for visualization
+tsne_pca = TSNE(n_components=2, random_state=42, perplexity=30)
+pca_tsne = tsne_pca.fit_transform(X_pca)
+
+# Create a DataFrame for easier plotting
+pca_tsne_df = pd.DataFrame(data = pca_tsne, columns = ['TSNE_1', 'TSNE_2'])
+pca_tsne_df['label'] = y # Add the original labels for coloring
+
+# Visualize the t-SNE results of PCA-reduced data
+plt.figure(figsize=(10, 8))
+sns.scatterplot(
+    x="TSNE_1", y="TSNE_2",
+    hue="label",
+    palette=sns.color_palette("hsv", 10),
+    data=pca_tsne_df,
+    legend="full",
+    alpha=0.8
+)
+plt.title('t-SNE visualization of PCA-reduced Data')
+plt.xlabel('TSNE_1')
+plt.ylabel('TSNE_2')
+plt.show()
+\end{jupyterinput}

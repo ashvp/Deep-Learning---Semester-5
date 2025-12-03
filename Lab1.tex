@@ -1,0 +1,259 @@
+\vspace{-3cm}
+\chapter{Regression using Neural Networks}
+\fancyhead[R]{Date: 17 July, 2025}
+
+\section{Introduction}
+
+The goal of this lab was to build a neural network regressor using PyTorch for a synthetic regression dataset.  
+Unlike classification problems, regression requires predicting a continuous target variable. Here, a feedforward neural network with two hidden layers was designed, trained, and evaluated using error metrics such as Mean Squared Error (MSE), Mean Absolute Error (MAE), and the coefficient of determination ($R^2$).  
+
+\section{Dataset Preparation}
+
+A synthetic dataset was provided in CSV format with multiple numerical features and one continuous target variable.  
+The preprocessing pipeline included:
+\begin{itemize}
+    \item Splitting the dataset into training (80\%) and testing (20\%) subsets.
+    \item Standardizing features using \texttt{StandardScaler} for normalized inputs.
+    \item Converting the data into PyTorch tensors for model training.
+\end{itemize}
+
+\section{Model Architecture}
+
+The regressor network consisted of:
+\begin{itemize}
+    \item Input layer: Equal to the number of features in the dataset.
+    \item Hidden Layer 1: 64 neurons with ReLU activation.
+    \item Hidden Layer 2: 32 neurons with ReLU activation.
+    \item Output Layer: 1 neuron (for predicting a continuous value).
+\end{itemize}
+
+This design balances complexity and generalization for regression tasks.
+
+\section{Training Setup}
+
+\begin{itemize}
+    \item Loss function: Mean Squared Error (MSELoss).
+    \item Optimizer: Adam with learning rate = 0.001.
+    \item Epochs: 200.
+    \item Batch size: Full-batch gradient descent (all samples at once).
+\end{itemize}
+
+During training, the loss was monitored and stored at each epoch to plot the convergence curve.
+
+\section{Results}
+
+The model performance was evaluated on the test set using regression metrics:
+\begin{itemize}
+    \item Mean Squared Error (MSE): \texttt{110.01}
+    \item Mean Absolute Error (MAE): \texttt{8.19}
+    \item $R^2$ Score: \texttt{0.71}
+\end{itemize}
+
+\section{Visualization}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Training Loss Curve.png}
+    \caption{Training loss curve across 200 epochs. The decreasing trend indicates the network successfully minimized error during training.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Actual vs Predicted.png}
+    \caption{Scatter plot of actual vs predicted values on the test set. The closer the points lie to the diagonal red line, the better the regression fit.}
+\end{figure}
+
+\section{Discussion}
+
+\begin{itemize}
+    \item The training loss steadily decreased, showing that the network learned meaningful mappings between features and target.
+    \item The $R^2$ score (close to 1 if the model is good) demonstrates the model's predictive power. 
+    \item The Actual vs Predicted scatter plot provides a visual confirmation of the regression performance. Deviations from the red line indicate prediction errors.
+    \item Compared to simpler linear regression baselines, neural networks can capture nonlinear dependencies but risk overfitting if not regularized.
+\end{itemize}
+
+\section{Conclusion}
+
+This lab highlighted how a feedforward neural network can effectively perform regression on a synthetic dataset. By preprocessing the data, designing a two-hidden-layer architecture, and using appropriate evaluation metrics, the model achieved strong predictive performance. The experiment illustrates the flexibility of neural networks beyond classification tasks, extending to real-world continuous prediction problems.
+
+\section{Code Implementation}
+
+\subsection{Step 1: Import Libraries}
+
+\begin{jupyterinput}
+import pandas as pd
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import matplotlib.pyplot as plt
+import numpy as np
+\end{jupyterinput}
+
+\subsection{Step 2: Load and Explore Dataset}
+
+\begin{jupyterinput}
+df = pd.read_csv('synthetic_regression_dataset.csv')
+df.head()
+\end{jupyterinput}
+
+\begin{jupyteroutput}
+    Feature     Target
+0 -1.758739 -32.770386
+1  1.031845   3.504591
+2 -0.487606 -17.930308
+3  0.186454  -3.990201
+4  0.725767  13.105264
+\end{jupyteroutput}
+
+\subsection{Step 3: Prepare Features and Target}
+
+\begin{jupyterinput}
+X = df.iloc[:, :-1].values
+y = df.iloc[:, -1].values.reshape(-1, 1)
+\end{jupyterinput}
+
+\subsection{Step 4: Split Dataset}
+
+\begin{jupyterinput}
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+\end{jupyterinput}
+
+\subsection{Step 5: Standardize Features}
+
+\begin{jupyterinput}
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+\end{jupyterinput}
+
+\subsection{Step 6: Convert to PyTorch Tensors}
+
+\begin{jupyterinput}
+X_train_tensor = torch.tensor(X_train_scaled, dtype=torch.float32)
+y_train_tensor = torch.tensor(y_train, dtype=torch.float32)
+X_test_tensor = torch.tensor(X_test_scaled, dtype=torch.float32)
+y_test_tensor = torch.tensor(y_test, dtype=torch.float32)
+\end{jupyterinput}
+
+\subsection{Step 7: Build the Regressor Network}
+
+\begin{jupyterinput}
+class Regressor(nn.Module):
+    def __init__(self, input_features):
+        super(Regressor, self).__init__()
+        self.layer1 = nn.Linear(input_features, 64)
+        self.relu1 = nn.ReLU()
+        self.layer2 = nn.Linear(64, 32)
+        self.relu2 = nn.ReLU()
+        self.output_layer = nn.Linear(32, 1)
+
+    def forward(self, x):
+        x = self.layer1(x)
+        x = self.relu1(x)
+        x = self.layer2(x)
+        x = self.relu2(x)
+        x = self.output_layer(x)
+        return x
+\end{jupyterinput}
+
+\subsection{Step 8: Initialize Model, Loss, and Optimizer}
+
+\begin{jupyterinput}
+input_features = X_train.shape[1]
+model = Regressor(input_features)
+criterion = nn.MSELoss()
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+\end{jupyterinput}
+
+\subsection{Step 9: Train the Model}
+
+\begin{jupyterinput}
+epochs = 200
+losses = []
+
+for epoch in range(epochs):
+    model.train()
+    optimizer.zero_grad()
+    
+    # Forward pass
+    outputs = model(X_train_tensor)
+    loss = criterion(outputs, y_train_tensor)
+    
+    # Backward and optimize
+    loss.backward()
+    optimizer.step()
+    
+    losses.append(loss.item())
+    
+    if (epoch+1) % 20 == 0:
+        print(f'Epoch [{epoch+1}/{epochs}], Loss: {loss.item():.4f}')
+\end{jupyterinput}
+
+\begin{jupyteroutput}
+Epoch [20/200], Loss: 341.6050
+Epoch [40/200], Loss: 320.1324
+Epoch [60/200], Loss: 289.1023
+Epoch [80/200], Loss: 248.2592
+Epoch [100/200], Loss: 202.0078
+Epoch [120/200], Loss: 158.5702
+Epoch [140/200], Loss: 126.2419
+Epoch [160/200], Loss: 108.1802
+Epoch [180/200], Loss: 100.6325
+Epoch [200/200], Loss: 97.5954
+\end{jupyteroutput}
+
+\subsection{Step 10: Evaluate Model Performance}
+
+\begin{jupyterinput}]
+model.eval()
+with torch.no_grad():
+    y_pred_tensor = model(X_test_tensor)
+    y_pred = y_pred_tensor.numpy()
+
+mse = mean_squared_error(y_test, y_pred)
+mae = mean_absolute_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f'Mean Squared Error (MSE): {mse:.4f}')
+print(f'Mean Absolute Error (MAE): {mae:.4f}')
+print(f'R-squared (R²): {r2:.4f}')
+\end{jupyterinput}
+
+\begin{jupyteroutput}]
+Mean Squared Error (MSE): 110.0112
+Mean Absolute Error (MAE): 8.1880
+R-squared (R²): 0.7133
+\end{jupyteroutput}
+
+\subsection{Step 11: Plot Training Loss Curve}
+
+\begin{jupyterinput}]
+plt.figure(figsize=(10, 5))
+plt.plot(losses)
+plt.title('Training Loss Curve')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.grid(True)
+plt.savefig("Training Loss Curve.png")
+plt.show()
+\end{jupyterinput}
+
+\subsection{Step 12: Plot Actual vs Predicted Values}
+
+\begin{jupyterinput}]
+plt.figure(figsize=(10, 5))
+plt.scatter(y_test, y_pred, alpha=0.7, edgecolors='w', linewidth=0.5)
+plt.plot([y_test.min(), y_test.max()], 
+         [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.title('Actual vs. Predicted Values')
+plt.xlabel('Actual Values')
+plt.ylabel('Predicted Values')
+plt.grid(True)
+plt.savefig("Actual vs Predicted.png")
+plt.show()
+\end{jupyterinput}

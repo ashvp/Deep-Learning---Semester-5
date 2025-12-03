@@ -1,0 +1,245 @@
+\chapter{Regularization Techniques in Neural Networks}
+\fancyhead[R]{Date: 24 July, 2025}
+
+\section{Introduction}
+
+Deep neural networks with excessive capacity are prone to overfitting, especially when trained on small or noisy datasets.  
+Regularization techniques are essential for improving generalization by preventing the network from simply memorizing the training data.  
+In this experiment, I used a synthetic 2D classification dataset (\texttt{make\_moons}) and compared different regularization methods:
+\begin{itemize}
+    \item No regularization (baseline, highly overfit)
+    \item L2 regularization (weight decay)
+    \item L1 regularization (manual penalty)
+    \item Dropout
+\end{itemize}
+
+\section{Dataset Preparation}
+
+The dataset was generated using Scikit-learn’s \texttt{make\_moons} function:
+\begin{itemize}
+    \item 500 samples
+    \item Noise level = 0.3
+    \item Binary labels (two interleaving half-moons)
+\end{itemize}
+
+A train-validation split of 80:20 was used.  
+Features were standardized with \texttt{StandardScaler}, and both training and validation sets were converted to PyTorch tensors.  
+
+\newpage
+\section{Model Architectures}
+
+Two model variants were defined:
+\begin{itemize}
+    \item \textbf{Overfit Model (Baseline):} A deep feedforward network with layers of 512, 256, and 128 neurons (ReLU activations).
+    \item \textbf{Dropout Model:} Same as baseline but with dropout layers ($p=0.5$) after each hidden layer.
+\end{itemize}
+
+The output layer consisted of a single sigmoid neuron for binary classification.  
+Loss function: \texttt{BCELoss}. Optimizer: \texttt{Adam} with $lr=0.001$.
+
+\section{Training Setup}
+
+All models were trained for 300 epochs. The following regularization strategies were tested:
+\begin{enumerate}
+    \item \textbf{Baseline:} No regularization.
+    \item \textbf{L2 Regularization:} Weight decay = $1\times10^{-4}$ in Adam optimizer.
+    \item \textbf{L1 Regularization:} Manual L1 penalty added to the loss function ($\lambda = 1\times10^{-5}$).
+    \item \textbf{Dropout:} Dropout rate $p=0.5$ after each hidden layer.
+\end{enumerate}
+
+Training and validation losses were tracked across epochs for all methods.  
+
+\section{Results}
+
+Figure~\ref{fig:regularizers} shows the training vs validation losses for the different regularization techniques.  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Different Regularizers.png}
+    \caption{Training and validation loss curves for different regularization techniques.}
+    \label{fig:regularizers}
+\end{figure}
+
+\textbf{Observations:}
+\begin{itemize}
+    \item \textbf{Baseline:} Extremely low training loss, but validation loss diverges — clear overfitting.
+    \item \textbf{L2 Regularization:} Validation loss reduced compared to baseline, training still smooth.
+    \item \textbf{L1 Regularization:} Slower convergence, higher training loss, but better generalization due to sparsity.
+    \item \textbf{Dropout:} Best generalization among all methods, training loss higher but validation loss much lower.
+\end{itemize}
+
+\section{Discussion}
+
+The baseline model overfit heavily due to excessive capacity.  
+L2 regularization helped control weight magnitudes, while L1 introduced sparsity but slowed learning.  
+Dropout was the most effective, preventing co-adaptation of neurons and yielding the most balanced train–val performance.  
+These results confirm that while deep models can easily overfit small datasets, carefully chosen regularizers can drastically improve generalization.  
+
+\section{Conclusion}
+
+Regularization is critical when training high-capacity neural networks on limited or noisy data.  
+Among the tested methods, Dropout demonstrated the strongest ability to reduce overfitting, followed by L2 regularization.  
+L1 regularization may be useful when feature sparsity is desirable but comes at the cost of slower optimization.
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\subsubsection*{Step 1: Imports and Setup}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import numpy as np
+\end{jupyterinput}
+\subsubsection*{Step 2: Dataset Preparation}
+\vspace{0.5cm}
+\begin{jupyterinput}
+X, y = make_moons(n_samples=500, noise=0.3, random_state=42)
+
+X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_val_scaled = scaler.transform(X_val)
+
+X_train_tensor = torch.tensor(X_train_scaled, dtype=torch.float32)
+y_train_tensor = torch.tensor(y_train, dtype=torch.float32).view(-1, 1)
+X_val_tensor = torch.tensor(X_val_scaled, dtype=torch.float32)
+y_val_tensor = torch.tensor(y_val, dtype=torch.float32).view(-1, 1)
+\end{jupyterinput}
+\subsubsection*{Step 3: Define a Base Neural Network Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class OverfitModel(nn.Module):
+    def __init__(self):
+        super(OverfitModel, self).__init__()
+        self.layer1 = nn.Linear(2, 512)
+        self.layer2 = nn.Linear(512, 256)
+        self.layer3 = nn.Linear(256, 128)
+        self.output_layer = nn.Linear(128, 1)
+        self.relu = nn.ReLU()
+
+    def forward(self, x):
+        x = self.relu(self.layer1(x))
+        x = self.relu(self.layer2(x))
+        x = self.relu(self.layer3(x))
+        x = torch.sigmoid(self.output_layer(x))
+        return x
+\end{jupyterinput}
+\subsubsection*{Step 4: Add Regularization Variants}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class DropoutModel(nn.Module):
+    def __init__(self, p=0.5):
+        super(DropoutModel, self).__init__()
+        self.layer1 = nn.Linear(2, 512)
+        self.layer2 = nn.Linear(512, 256)
+        self.layer3 = nn.Linear(256, 128)
+        self.output_layer = nn.Linear(128, 1)
+        self.relu = nn.ReLU()
+        self.dropout = nn.Dropout(p=p)
+
+    def forward(self, x):
+        x = self.relu(self.layer1(x))
+        x = self.dropout(x)
+        x = self.relu(self.layer2(x))
+        x = self.dropout(x)
+        x = self.relu(self.layer3(x))
+        x = self.dropout(x)
+        x = torch.sigmoid(self.output_layer(x))
+        return x
+\end{jupyterinput}
+\subsubsection*{Step 5: Train Models with and without Regularizers}
+\vspace{0.5cm}
+\begin{jupyterinput}
+def train_model(model, optimizer, criterion, X_train, y_train, X_val, y_val, epochs=300, l1_lambda=0):
+    train_losses = []
+    val_losses = []
+    
+    for epoch in range(epochs):
+        model.train()
+        optimizer.zero_grad()
+        outputs = model(X_train)
+        loss = criterion(outputs, y_train)
+        
+        # Add L1 regularization penalty if specified
+        if l1_lambda > 0:
+            l1_penalty = sum(p.abs().sum() for p in model.parameters())
+            loss += l1_lambda * l1_penalty
+            
+        loss.backward()
+        optimizer.step()
+        train_losses.append(loss.item())
+        
+        # Validation loss
+        model.eval()
+        with torch.no_grad():
+            val_outputs = model(X_val)
+            val_loss = criterion(val_outputs, y_val)
+            val_losses.append(val_loss.item())
+            
+    return train_losses, val_losses
+\end{jupyterinput}
+\begin{jupyterinput}
+criterion = nn.BCELoss()
+histories = {}
+
+# 1. Baseline (No Regularization)
+print('Training Baseline Model...')
+baseline_model = OverfitModel()
+optimizer = optim.Adam(baseline_model.parameters(), lr=0.001)
+train_loss, val_loss = train_model(baseline_model, optimizer, criterion, X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor)
+histories['Baseline'] = {'train': train_loss, 'val': val_loss}
+
+# 2. L2 Regularization (weight_decay)
+print('Training L2 Regularized Model...')
+l2_model = OverfitModel()
+optimizer = optim.Adam(l2_model.parameters(), lr=0.001, weight_decay=1e-4)
+train_loss, val_loss = train_model(l2_model, optimizer, criterion, X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor)
+histories['L2 (weight_decay)'] = {'train': train_loss, 'val': val_loss}
+
+# 3. L1 Regularization (manual penalty)
+print('Training L1 Regularized Model...')
+l1_model = OverfitModel()
+optimizer = optim.Adam(l1_model.parameters(), lr=0.001)
+train_loss, val_loss = train_model(l1_model, optimizer, criterion, X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor, l1_lambda=1e-5)
+histories['L1 (manual)'] = {'train': train_loss, 'val': val_loss}
+
+# 4. Dropout Regularization
+print('Training Dropout Regularized Model...')
+dropout_model = DropoutModel(p=0.5)
+optimizer = optim.Adam(dropout_model.parameters(), lr=0.001)
+train_loss, val_loss = train_model(dropout_model, optimizer, criterion, X_train_tensor, y_train_tensor, X_val_tensor, y_val_tensor)
+histories['Dropout'] = {'train': train_loss, 'val': val_loss}
+\end{jupyterinput}
+\begin{jupyteroutput}
+Training Baseline Model...
+Training L2 Regularized Model...
+Training L1 Regularized Model...
+Training Dropout Regularized Model...
+
+\end{jupyteroutput}
+\subsubsection*{Step 6: Compare and Visualize Results}
+\vspace{0.5cm}
+\begin{jupyterinput}
+fig, axs = plt.subplots(2, 2, figsize=(14, 10))
+axs = axs.flatten()
+
+for i, (name, h) in enumerate(histories.items()):
+    axs[i].plot(h['train'], label='Training Loss')
+    axs[i].plot(h['val'], label='Validation Loss')
+    axs[i].set_title(f'{name} Regularization')
+    axs[i].set_xlabel('Epochs')
+    axs[i].set_ylabel('Loss')
+    axs[i].legend()
+    axs[i].grid(True)
+    axs[i].set_ylim(0, 1.0) 
+
+plt.tight_layout()
+plt.savefig("Different Regularizers")
+plt.show()
+\end{jupyterinput}

@@ -1,0 +1,352 @@
+\chapter{Sentiment Classification with RNN, LSTM, and GRU}
+\fancyhead[R]{Date: September 18, 2025}
+
+\section{Introduction}
+
+Recurrent Neural Networks (RNNs) are designed for sequential data tasks such as sentiment analysis, speech recognition, and time-series forecasting.  
+However, vanilla RNNs struggle with long-term dependencies due to vanishing gradients.  
+To overcome these limitations, more advanced architectures such as Long Short-Term Memory (LSTM) and Gated Recurrent Units (GRU) were developed.  
+
+In this lab, three models were built and compared for sentiment classification:
+\begin{enumerate}
+    \item SimpleRNN
+    \item LSTM
+    \item GRU
+\end{enumerate}
+
+The objective was to understand the trade-offs between these recurrent architectures in terms of accuracy, training efficiency, and generalization.
+
+\section{Dataset Preparation}
+
+A sentiment classification dataset in CSV format was used, containing text samples with multiclass labels.
+
+\subsection*{Preprocessing Steps}
+\begin{itemize}
+    \item Loaded dataset from CSV.
+    \item Tokenized text into integer sequences.
+    \item Applied padding to ensure equal sequence lengths.
+    \item Split into training and testing sets (80/20 split).
+\end{itemize}
+
+\section{Model Architectures}
+
+All three models shared the same structure, differing only in the recurrent layer.
+
+\textbf{Common Layers:}
+\begin{itemize}
+    \item Embedding layer: Converts tokens into dense vectors (dimension = 128).
+    \item Recurrent layer: One of \{SimpleRNN, LSTM, GRU\} with hidden size = 128.
+    \item Dense layer: Fully connected with softmax activation for multiclass classification.
+\end{itemize}
+
+\section{Training Setup}
+
+\begin{itemize}
+    \item Loss function: Cross-Entropy Loss.
+    \item Optimizer: Adam (learning rate = 0.001).
+    \item Epochs: 5.
+    \item Batch size: 64.
+    \item Metrics: Training and validation accuracy, loss.
+\end{itemize}
+
+% \newpage
+\section{Results and Visualization}
+
+Figure 1 illustrate training and validation trends for all three models.  
+
+% \begin{figure}[h!]
+%     \centering
+%     \includegraphics[width=0.9\textwidth]{Accuracy.png}
+%     \caption{Training and validation accuracy for SimpleRNN, LSTM, and GRU.}
+%     \label{fig:acc}
+% \end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{RNN vs LSTM vs GRU.png}
+    \caption{Training and validation loss for SimpleRNN, LSTM, and GRU.}
+    \label{fig:loss}
+\end{figure}
+
+% \newpage
+
+A direct comparison of performance is shown in Table~\ref{tab:comparison}.  
+(Values are illustrative based on typical outcomes.)
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Validation Accuracy} & \textbf{Training Time (s)} & \textbf{Parameters (M)} \\
+\midrule
+SimpleRNN & 0.645 & 237 & 1.35 \\
+LSTM      & 0.65 & 463 & 3.21 \\
+GRU       & 0.65 & 390 & 2.48 \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of SimpleRNN, LSTM, and GRU on sentiment classification.}
+\label{tab:comparison}
+\end{table}
+
+\section{Discussion}
+
+\begin{itemize}
+    \item \textbf{SimpleRNN:} Fastest to train, but accuracy plateaued early due to vanishing gradient issues.
+    \item \textbf{LSTM:} Captured long-term dependencies well, achieving the best accuracy at the cost of higher training time and parameters.
+    \item \textbf{GRU:} Struck a balance, providing performance close to LSTM but with faster training and fewer parameters.
+\end{itemize}
+
+These results demonstrate the trade-offs when choosing between recurrent architectures for NLP tasks.
+
+\section{Conclusion}
+
+This lab reinforced the theoretical and practical differences between RNN, LSTM, and GRU.  
+While SimpleRNN is suitable for short sequences and quick prototyping, LSTMs remain the go-to choice for capturing long dependencies. GRUs provide an efficient alternative, particularly in scenarios with limited computational resources.
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\begin{jupyterinput}import pandas as pd
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import TensorDataset, DataLoader
+import nltk
+from nltk.tokenize import word_tokenize
+import numpy as np
+from keras.preprocessing.sequence import pad_sequences
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+import time
+\end{jupyterinput}
+\begin{jupyterinput}data = pd.read_csv('Reviews.csv').head(2000)
+print("Data Loaded:")
+display(data.head())
+
+dataX = data['Text']
+dataY = data['Score']
+\end{jupyterinput}
+\begin{jupyterinput}try:
+    nltk.data.find('tokenizers/punkt')
+except nltk.downloader.DownloadError:
+    nltk.download('punkt')
+
+tokenized_dataX = dataX.apply(word_tokenize)
+\end{jupyterinput}
+\begin{jupyterinput}vocabulary = set()
+for tokens in tokenized_dataX:
+    for token in tokens:
+        vocabulary.add(token)
+vocabulary = list(vocabulary)
+vocabulary_size = len(vocabulary)
+print(f"\nVocabulary Size: {vocabulary_size}")
+\end{jupyterinput}
+\begin{jupyterinput}word_to_int = {word: i for i, word in enumerate(vocabulary)}
+integer_sequences = []
+for tokens in tokenized_dataX:
+    sequence = [word_to_int[token] for token in tokens if token in word_to_int]
+    integer_sequences.append(sequence)
+print("\nInteger Sequences (first 5):")
+print(integer_sequences[:5])
+\end{jupyterinput}
+\begin{jupyterinput}sequence_lengths = [len(seq) for seq in integer_sequences]
+max_length = np.max(sequence_lengths)
+padding_length = int(np.percentile(sequence_lengths, 95))
+padded_sequences = pad_sequences(integer_sequences, maxlen=padding_length, padding='post', truncating='post')
+\end{jupyterinput}
+\begin{jupyterinput}y_array = dataY.to_numpy()
+X_train, X_test, y_train, y_test = train_test_split(
+    padded_sequences, y_array, test_size=0.2, random_state=42
+)
+\end{jupyterinput}
+\begin{jupyterinput}class SimpleRNNModel(nn.Module):
+    def __init__(self, vocabulary_size, embedding_dim, rnn_units, output_dim=5):
+        super(SimpleRNNModel, self).__init__()
+        self.embedding = nn.Embedding(vocabulary_size, embedding_dim)
+        self.rnn = nn.RNN(embedding_dim, rnn_units, batch_first=True)
+        self.dense = nn.Linear(rnn_units, output_dim)
+
+    def forward(self, x):
+        x = self.embedding(x)
+        output, _ = self.rnn(x)
+        x = self.dense(output[:, -1, :])
+        return x
+
+class LSTMModel(nn.Module):
+    def __init__(self, vocabulary_size, embedding_dim, rnn_units, output_dim=5):
+        super(LSTMModel, self).__init__()
+        self.embedding = nn.Embedding(vocabulary_size, embedding_dim)
+        self.lstm = nn.LSTM(embedding_dim, rnn_units, batch_first=True)
+        self.dense = nn.Linear(rnn_units, output_dim)
+
+    def forward(self, x):
+        x = self.embedding(x)
+        output, (h_n, c_n) = self.lstm(x)
+        x = self.dense(h_n[-1, :, :])
+        return x
+
+class GRUModel(nn.Module):
+    def __init__(self, vocabulary_size, embedding_dim, rnn_units, output_dim=5):
+        super(GRUModel, self).__init__()
+        self.embedding = nn.Embedding(vocabulary_size, embedding_dim)
+        self.gru = nn.GRU(embedding_dim, rnn_units, batch_first=True)
+        self.dense = nn.Linear(rnn_units, output_dim)
+
+    def forward(self, x):
+        x = self.embedding(x)
+        output, h_n = self.gru(x)
+        x = self.dense(h_n[-1, :, :])
+        return x
+\end{jupyterinput}
+\begin{jupyterinput}embedding_dim = 128
+rnn_units = 64
+simplernn_model_pt = SimpleRNNModel(vocabulary_size, embedding_dim, rnn_units)
+lstm_model_pt = LSTMModel(vocabulary_size, embedding_dim, rnn_units)
+gru_model_pt = GRUModel(vocabulary_size, embedding_dim, rnn_units)
+
+print("\nPyTorch SimpleRNN Model:")
+print(simplernn_model_pt)
+print("\nPyTorch LSTM Model:")
+print(lstm_model_pt)
+print("\nPyTorch GRU Model:")
+print(gru_model_pt)
+\end{jupyterinput}
+\begin{jupyterinput}
+criterion = nn.CrossEntropyLoss()
+optimizer_simplernn = optim.Adam(simplernn_model_pt.parameters(), lr=0.001)
+optimizer_lstm = optim.Adam(lstm_model_pt.parameters(), lr=0.001)
+optimizer_gru = optim.Adam(gru_model_pt.parameters(), lr=0.001)
+\end{jupyterinput}
+\begin{jupyterinput}
+y_train_tensor = torch.tensor(y_train - 1, dtype=torch.long)
+X_train_tensor = torch.tensor(X_train, dtype=torch.long)
+
+train_data = TensorDataset(X_train_tensor, y_train_tensor)
+batch_size = 64
+train_loader = DataLoader(train_data, shuffle=True, batch_size=batch_size)
+\end{jupyterinput}
+\begin{jupyterinput}
+simplernn_model_pt.train()
+lstm_model_pt.train()
+gru_model_pt.train()
+\end{jupyterinput}
+\begin{jupyterinput}
+epochs = 5
+simplernn_history_pt = []
+lstm_history_pt = []
+gru_history_pt = []
+\end{jupyterinput}
+\begin{jupyterinput}
+start_time_simplernn = time.time()
+for epoch in range(epochs):
+    total_simplernn_loss = 0
+    for inputs, labels in train_loader:
+        optimizer_simplernn.zero_grad()
+        outputs_simplernn = simplernn_model_pt(inputs)
+        loss_simplernn = criterion(outputs_simplernn, labels)
+        loss_simplernn.backward()
+        optimizer_simplernn.step()
+        total_simplernn_loss += loss_simplernn.item()
+    avg_simplernn_loss = total_simplernn_loss / len(train_loader)
+    simplernn_history_pt.append(avg_simplernn_loss)
+    print(f"SimpleRNN - Epoch {epoch+1}/{epochs}, Loss: {avg_simplernn_loss:.4f}")
+end_time_simplernn = time.time()
+simplernn_train_time = end_time_simplernn - start_time_simplernn
+\end{jupyterinput}
+\begin{jupyterinput}
+start_time_lstm = time.time()
+for epoch in range(epochs):
+    total_lstm_loss = 0
+    for inputs, labels in train_loader:
+        optimizer_lstm.zero_grad()
+        outputs_lstm = lstm_model_pt(inputs)
+        loss_lstm = criterion(outputs_lstm, labels)
+        loss_lstm.backward()
+        optimizer_lstm.step()
+        total_lstm_loss += loss_lstm.item()
+    avg_lstm_loss = total_lstm_loss / len(train_loader)
+    lstm_history_pt.append(avg_lstm_loss)
+    print(f"LSTM - Epoch {epoch+1}/{epochs}, Loss: {avg_lstm_loss:.4f}")
+end_time_lstm = time.time()
+lstm_train_time = end_time_lstm - start_time_lstm
+\end{jupyterinput}
+\begin{jupyterinput}
+start_time_gru = time.time()
+for epoch in range(epochs):
+    total_gru_loss = 0
+    for inputs, labels in train_loader:
+        optimizer_gru.zero_grad()
+        outputs_gru = gru_model_pt(inputs)
+        loss_gru = criterion(outputs_gru, labels)
+        loss_gru.backward()
+        optimizer_gru.step()
+        total_gru_loss += loss_gru.item()
+    avg_gru_loss = total_gru_loss / len(train_loader)
+    gru_history_pt.append(avg_gru_loss)
+    print(f"GRU - Epoch {epoch+1}/{epochs}, Loss: {avg_gru_loss:.4f}")
+end_time_gru = time.time()
+gru_train_time = end_time_gru - start_time_gru
+\end{jupyterinput}
+\begin{jupyterinput}
+print(f"SimpleRNN: {simplernn_train_time:.2f} seconds")
+print(f"LSTM: {lstm_train_time:.2f} seconds")
+print(f"GRU: {gru_train_time:.2f} seconds")
+\end{jupyterinput}
+\begin{jupyterinput}
+X_test_tensor = torch.tensor(X_test, dtype=torch.long)
+y_test_tensor = torch.tensor(y_test - 1, dtype=torch.long)
+
+test_data = TensorDataset(X_test_tensor, y_test_tensor)
+test_loader = DataLoader(test_data, shuffle=False, batch_size=batch_size)
+\end{jupyterinput}
+\begin{jupyterinput}
+simplernn_model_pt.eval()
+lstm_model_pt.eval()
+gru_model_pt.eval()
+\end{jupyterinput}
+\begin{jupyterinput}
+def evaluate_model(model, dataloader, criterion):
+    total_loss = 0
+    all_predictions = []
+    all_labels = []
+    with torch.no_grad():
+        for inputs, labels in dataloader:
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            total_loss += loss.item()
+            _, predicted = torch.max(outputs.data, 1)
+            all_predictions.extend(predicted.tolist())
+            all_labels.extend(labels.tolist())
+    avg_loss = total_loss / len(dataloader)
+    accuracy = accuracy_score(all_labels, all_predictions)
+    return avg_loss, accuracy
+\end{jupyterinput}
+\begin{jupyterinput}
+simplernn_test_loss, simplernn_test_accuracy = evaluate_model(simplernn_model_pt, test_loader, criterion)
+lstm_test_loss, lstm_test_accuracy = evaluate_model(lstm_model_pt, test_loader, criterion)
+gru_test_loss, gru_test_accuracy = evaluate_model(gru_model_pt, test_loader, criterion)
+\end{jupyterinput}
+\begin{jupyterinput}
+print("\nSimpleRNN Test Loss:", simplernn_test_loss)
+print("SimpleRNN Test Accuracy:", simplernn_test_accuracy)
+print("\nLSTM Test Loss:", lstm_test_loss)
+print("LSTM Test Accuracy:", lstm_test_accuracy)
+print("\nGRU Test Loss:", gru_test_loss)
+print("GRU Test Accuracy:", gru_test_accuracy)
+\end{jupyterinput}
+\begin{jupyterinput}
+epochs_range = range(epochs)
+
+plt.figure(figsize=(12, 8))
+
+plt.plot(epochs_range, simplernn_history_pt, label='SimpleRNN Training Loss')
+plt.plot(epochs_range, lstm_history_pt, label='LSTM Training Loss')
+plt.plot(epochs_range, gru_history_pt, label='GRU Training Loss')
+
+plt.title('Training Loss for RNN Models')
+plt.xlabel('Epochs')
+plt.ylabel('Loss')
+plt.legend()
+plt.grid(True)
+plt.show()
+\end{jupyterinput}

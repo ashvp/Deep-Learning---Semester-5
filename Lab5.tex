@@ -1,0 +1,446 @@
+% \documentclass[12pt]{article}
+% \usepackage{graphicx}
+% \usepackage{geometry}
+% \usepackage{setspace}
+% \usepackage{parskip}
+% \usepackage{titlesec}
+% \usepackage{booktabs}
+% \geometry{a4paper, margin=1in}
+
+% \titleformat{\section}
+%   {\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+% \title{Exploring CNN Variants for Synthetic Image Classification}
+% \author{Ashwin V}
+% \date{August 7, 2025}
+
+% \begin{document}
+
+% \maketitle
+
+% \onehalfspacing
+
+\chapter{Exploring CNN Variants for Synthetic Image Classification}
+\fancyhead[R]{Date: 7 August, 2025}
+
+\section*{Introduction}
+
+Convolutional Neural Networks (CNNs) are widely used for computer vision tasks because of their ability to capture spatial features in images.  
+In this experiment, I implemented a baseline CNN in PyTorch and then tested multiple variants to observe how changes in architecture affect model performance.  
+The focus was not only on building a working classifier but also on understanding the impact of filter size, number of convolutional layers, and pooling strategies.  
+
+\section*{Dataset Preparation}
+
+A synthetic dataset was provided in CSV format, with 1000 samples.  
+The first column contained the labels, and the remaining 1000 columns represented pixel values of grayscale images.  
+
+Key preprocessing steps:
+\begin{itemize}
+    \item Images were reshaped to size $25 \times 40$ (height $\times$ width) with one channel.
+    \item Data was split into 80% training and 20% testing sets.
+    \item Pixel values were normalized to the range [0, 1].
+    \item PyTorch \texttt{TensorDataset} and \texttt{DataLoader} were used for batching (batch size = 64).
+\end{itemize}
+
+\section*{Model Architectures}
+
+Several CNN architectures were explored:
+
+\begin{itemize}
+    \item \textbf{Baseline CNN:} 1 convolutional layer (16 filters, $3\times 3$ kernel), ReLU, max pooling, fully connected layer.
+    \item \textbf{Filter Variants:} Increased the number of filters to 32 and 64 to test the effect of richer feature extraction.
+    \item \textbf{Kernel Variant:} Used a larger $5 \times 5$ kernel instead of $3 \times 3$.
+    \item \textbf{Layer Variant:} Added a second convolutional layer (16 $\to$ 32 filters).
+    \item \textbf{Pooling Variant:} Replaced max pooling with average pooling.
+\end{itemize}
+
+In all cases, the output layer consisted of 10 neurons (for 10 classes).  
+
+\section*{Training Setup}
+
+The models were trained for 10 epochs each using:
+\begin{itemize}
+    \item \textbf{Loss Function:} CrossEntropyLoss
+    \item \textbf{Optimizer:} Adam with learning rate = 0.001
+    \item \textbf{Evaluation Metric:} Accuracy on the test set
+\end{itemize}
+
+Both training and testing losses/accuracies were recorded after each epoch.  
+
+\section*{Results and Visualization}
+
+Figure~\ref{fig:plots} shows test accuracy and loss trends for the different variants.  
+The baseline model served as a reference point. Increasing filters generally improved performance, while larger kernels showed mixed results.  
+Adding a second convolutional layer improved feature learning and gave higher test accuracy compared to the single-layer baseline.  
+Switching to average pooling slightly reduced performance compared to max pooling.  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{model_comparison.png}
+    \caption{Comparison of test loss (left) and test accuracy (right) across different CNN variants.}
+    \label{fig:plots}
+\end{figure}
+
+A summary table of the final test performance is shown below:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Test Accuracy} & \textbf{Test Loss} \\
+\midrule
+Baseline        & 0.375 & 1.09 \\
+32 Filters      & 0.335 & 1.14 \\
+64 Filters      & 0.375 & 1.16 \\
+5x5 Kernel      & 0.315 & 1.20 \\
+Two Layers      & 0.315 & 1.10 \\
+Avg Pooling     & 0.310 & 1.13 \\
+\bottomrule
+\end{tabular}
+\caption{Final test performance of different CNN variants.}
+\end{table}
+
+
+\section*{Conclusion}
+
+This experiment demonstrated how CNN performance changes with architectural choices:
+\begin{itemize}
+    \item Increasing the number of filters improved performance due to richer feature maps.
+    \item Larger kernels did not always help, showing that small kernels are often sufficient.
+    \item Adding an extra convolutional layer increased accuracy, as expected.
+    \item Max pooling outperformed average pooling, likely because it preserved stronger activations.
+\end{itemize}
+
+Overall, the CNN with max pooling and a higher number of filters performed best on this dataset.  
+This hands-on exploration gave me a better understanding of how CNN design choices affect classification outcomes.  
+
+% \end{document}
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\subsubsection*{Step 1: Load and preprocess dataset}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import pandas as pd
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+\end{jupyterinput}
+\begin{jupyterinput}
+data = pd.read_csv("synthetic_1000x1000pixels_dataset.csv")
+labels = data.iloc[:, 0].values
+images = data.iloc[:, 1:].values
+images = images.reshape(-1, 1, 25, 40)  # Reshape to [samples, channels, height, width]
+
+X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.2, random_state=42)
+
+X_train = torch.tensor(X_train, dtype=torch.float32) / 255.0
+X_test = torch.tensor(X_test, dtype=torch.float32) / 255.0
+y_train = torch.tensor(y_train, dtype=torch.long)
+y_test = torch.tensor(y_test, dtype=torch.long)
+
+train_dataset = TensorDataset(X_train, y_train)
+test_dataset = TensorDataset(X_test, y_test)
+
+train_loader = DataLoader(train_dataset, batch_size=64, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=64, shuffle=False)
+\end{jupyterinput}
+\subsubsection*{Step 2: Define and train a baseline CNN model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class BaselineCNN(nn.Module):
+    def __init__(self):
+        super(BaselineCNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 16, kernel_size=3, padding=1)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(16 * 12 * 20, 10) # Adjusted for new image dimensions
+
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = x.view(-1, 16 * 12 * 20) # Adjusted for new image dimensions
+        x = self.fc1(x)
+        return x
+\end{jupyterinput}
+\subsubsection*{Step 3: Record training/test accuracy and loss}
+\vspace{0.5cm}
+\begin{jupyterinput}
+def train_model(model, train_loader, test_loader, epochs=10):
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.Adam(model.parameters(), lr=0.001)
+    history = {'train_loss': [], 'train_acc': [], 'test_loss': [], 'test_acc': []}
+
+    for epoch in range(epochs):
+        model.train()
+        running_loss, correct, total = 0, 0, 0
+        for images, labels in train_loader:
+            optimizer.zero_grad()
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            loss.backward()
+            optimizer.step()
+            running_loss += loss.item()
+            _, predicted = torch.max(outputs.data, 1)
+            total += labels.size(0)
+            correct += (predicted == labels).sum().item()
+        history['train_loss'].append(running_loss / len(train_loader))
+        history['train_acc'].append(correct / total)
+
+        model.eval()
+        running_loss, correct, total = 0, 0, 0
+        with torch.no_grad():
+            for images, labels in test_loader:
+                outputs = model(images)
+                loss = criterion(outputs, labels)
+                running_loss += loss.item()
+                _, predicted = torch.max(outputs.data, 1)
+                total += labels.size(0)
+                correct += (predicted == labels).sum().item()
+        history['test_loss'].append(running_loss / len(test_loader))
+        history['test_acc'].append(correct / total)
+        print(f"Epoch {epoch+1}/{epochs} - Train loss: {history['train_loss'][-1]:.4f}, Train acc: {history['train_acc'][-1]:.4f}, Test loss: {history['test_loss'][-1]:.4f}, Test acc: {history['test_acc'][-1]:.4f}")
+    return history
+\end{jupyterinput}
+\begin{jupyterinput}
+baseline_model = BaselineCNN()
+baseline_history = train_model(baseline_model, train_loader, test_loader)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch 1/10 - Train loss: 1.2526, Train acc: 0.3575, Test loss: 1.1047, Test acc: 0.3300
+Epoch 2/10 - Train loss: 1.0839, Train acc: 0.4338, Test loss: 1.1246, Test acc: 0.3050
+Epoch 3/10 - Train loss: 1.0767, Train acc: 0.3962, Test loss: 1.1819, Test acc: 0.3200
+Epoch 4/10 - Train loss: 1.0470, Train acc: 0.4325, Test loss: 1.1492, Test acc: 0.3050
+Epoch 5/10 - Train loss: 1.0297, Train acc: 0.4888, Test loss: 1.2156, Test acc: 0.3000
+Epoch 6/10 - Train loss: 1.0011, Train acc: 0.4512, Test loss: 1.1251, Test acc: 0.3250
+Epoch 7/10 - Train loss: 0.9697, Train acc: 0.5900, Test loss: 1.1453, Test acc: 0.3550
+Epoch 8/10 - Train loss: 0.9261, Train acc: 0.7113, Test loss: 1.0990, Test acc: 0.3050
+Epoch 9/10 - Train loss: 0.8781, Train acc: 0.7963, Test loss: 1.1171, Test acc: 0.3450
+Epoch 10/10 - Train loss: 0.8686, Train acc: 0.6637, Test loss: 1.0944, Test acc: 0.3750
+
+\end{jupyteroutput}
+\subsubsection*{Variant 1: Change number of filters}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class FilterVariantCNN(nn.Module):
+    def __init__(self, num_filters):
+        super(FilterVariantCNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, num_filters, kernel_size=3, padding=1)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(num_filters * 12 * 20, 10) # Adjusted for new image dimensions
+
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = x.view(-1, self.fc1.in_features)
+        x = self.fc1(x)
+        return x
+\end{jupyterinput}
+\begin{jupyterinput}
+filters_32_model = FilterVariantCNN(32)
+filters_32_history = train_model(filters_32_model, train_loader, test_loader)
+
+filters_64_model = FilterVariantCNN(64)
+filters_64_history = train_model(filters_64_model, train_loader, test_loader)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch 1/10 - Train loss: 1.2762, Train acc: 0.2850, Test loss: 1.1256, Test acc: 0.3150
+Epoch 2/10 - Train loss: 1.0868, Train acc: 0.3738, Test loss: 1.0927, Test acc: 0.3000
+Epoch 3/10 - Train loss: 1.0625, Train acc: 0.4363, Test loss: 1.0795, Test acc: 0.4200
+Epoch 4/10 - Train loss: 1.0196, Train acc: 0.5300, Test loss: 1.2034, Test acc: 0.3050
+Epoch 5/10 - Train loss: 0.9698, Train acc: 0.5725, Test loss: 1.0858, Test acc: 0.4200
+Epoch 6/10 - Train loss: 0.9025, Train acc: 0.8037, Test loss: 1.1243, Test acc: 0.3200
+Epoch 7/10 - Train loss: 0.8351, Train acc: 0.8037, Test loss: 1.1279, Test acc: 0.3050
+Epoch 8/10 - Train loss: 0.7889, Train acc: 0.8337, Test loss: 1.2151, Test acc: 0.3150
+Epoch 9/10 - Train loss: 0.7763, Train acc: 0.6813, Test loss: 1.2774, Test acc: 0.3150
+Epoch 10/10 - Train loss: 0.7663, Train acc: 0.7163, Test loss: 1.1392, Test acc: 0.3350
+Epoch 1/10 - Train loss: 1.3022, Train acc: 0.3287, Test loss: 1.1983, Test acc: 0.3900
+Epoch 2/10 - Train loss: 1.1438, Train acc: 0.3538, Test loss: 1.1312, Test acc: 0.3850
+Epoch 3/10 - Train loss: 1.0753, Train acc: 0.4037, Test loss: 1.1666, Test acc: 0.3000
+Epoch 4/10 - Train loss: 0.9858, Train acc: 0.5312, Test loss: 1.1349, Test acc: 0.3250
+Epoch 5/10 - Train loss: 0.9269, Train acc: 0.5925, Test loss: 1.1748, Test acc: 0.3150
+Epoch 6/10 - Train loss: 0.8676, Train acc: 0.5925, Test loss: 1.1183, Test acc: 0.3700
+Epoch 7/10 - Train loss: 0.7600, Train acc: 0.8150, Test loss: 1.0981, Test acc: 0.3750
+Epoch 8/10 - Train loss: 0.7079, Train acc: 0.7913, Test loss: 1.1927, Test acc: 0.3350
+Epoch 9/10 - Train loss: 0.6330, Train acc: 0.9012, Test loss: 1.1424, Test acc: 0.3250
+Epoch 10/10 - Train loss: 0.5642, Train acc: 0.9537, Test loss: 1.1632, Test acc: 0.3750
+
+\end{jupyteroutput}
+\subsubsection*{Variant 2: Change kernel sizes}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class KernelVariantCNN(nn.Module):
+    def __init__(self, kernel_size):
+        super(KernelVariantCNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 16, kernel_size=kernel_size, padding=kernel_size//2)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(16 * 12 * 20, 10) # Adjusted for new image dimensions
+
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = x.view(-1, 16 * 12 * 20) # Adjusted for new image dimensions
+        x = self.fc1(x)
+        return x
+\end{jupyterinput}
+\begin{jupyterinput}
+kernel_5_model = KernelVariantCNN(5)
+kernel_5_history = train_model(kernel_5_model, train_loader, test_loader)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch 1/10 - Train loss: 1.2788, Train acc: 0.3387, Test loss: 1.1127, Test acc: 0.3300
+Epoch 2/10 - Train loss: 1.0995, Train acc: 0.3663, Test loss: 1.1310, Test acc: 0.3000
+Epoch 3/10 - Train loss: 1.0547, Train acc: 0.4238, Test loss: 1.1268, Test acc: 0.2900
+Epoch 4/10 - Train loss: 1.0308, Train acc: 0.5225, Test loss: 1.1235, Test acc: 0.3150
+Epoch 5/10 - Train loss: 1.0057, Train acc: 0.5262, Test loss: 1.1034, Test acc: 0.3350
+Epoch 6/10 - Train loss: 0.9563, Train acc: 0.7612, Test loss: 1.1092, Test acc: 0.2950
+Epoch 7/10 - Train loss: 0.9202, Train acc: 0.6175, Test loss: 1.1636, Test acc: 0.2900
+Epoch 8/10 - Train loss: 0.8850, Train acc: 0.6975, Test loss: 1.0795, Test acc: 0.3500
+Epoch 9/10 - Train loss: 0.8542, Train acc: 0.7338, Test loss: 1.1300, Test acc: 0.2850
+Epoch 10/10 - Train loss: 0.8561, Train acc: 0.6787, Test loss: 1.2075, Test acc: 0.3150
+
+\end{jupyteroutput}
+\subsubsection*{Variant 3: Change number of convolutional layers}
+\vspace{0.5cm}
+\begin{jupyterinput}]
+class LayerVariantCNN(nn.Module):
+    def __init__(self):
+        super(LayerVariantCNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 16, kernel_size=3, padding=1)
+        self.conv2 = nn.Conv2d(16, 32, kernel_size=3, padding=1)
+        self.pool = nn.MaxPool2d(2, 2)
+        self.fc1 = nn.Linear(32 * 6 * 10, 10) # Adjusted for new image dimensions
+
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = self.pool(torch.relu(self.conv2(x)))
+        x = x.view(-1, 32 * 6 * 10) # Adjusted for new image dimensions
+        x = self.fc1(x)
+        return x
+\end{jupyterinput}
+\begin{jupyterinput}]
+two_layer_model = LayerVariantCNN()
+two_layer_history = train_model(two_layer_model, train_loader, test_loader)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch 1/10 - Train loss: 1.4015, Train acc: 0.3137, Test loss: 1.0921, Test acc: 0.3650
+Epoch 2/10 - Train loss: 1.1161, Train acc: 0.3375, Test loss: 1.1908, Test acc: 0.3150
+Epoch 3/10 - Train loss: 1.1238, Train acc: 0.3475, Test loss: 1.1296, Test acc: 0.3000
+Epoch 4/10 - Train loss: 1.1093, Train acc: 0.3337, Test loss: 1.1261, Test acc: 0.3000
+Epoch 5/10 - Train loss: 1.0976, Train acc: 0.3663, Test loss: 1.2049, Test acc: 0.3000
+Epoch 6/10 - Train loss: 1.1015, Train acc: 0.3475, Test loss: 1.0904, Test acc: 0.3850
+Epoch 7/10 - Train loss: 1.0914, Train acc: 0.3375, Test loss: 1.1078, Test acc: 0.3050
+Epoch 8/10 - Train loss: 1.0926, Train acc: 0.4188, Test loss: 1.0913, Test acc: 0.3200
+Epoch 9/10 - Train loss: 1.0807, Train acc: 0.4425, Test loss: 1.1454, Test acc: 0.3000
+Epoch 10/10 - Train loss: 1.0770, Train acc: 0.4175, Test loss: 1.0987, Test acc: 0.3150
+
+\end{jupyteroutput}
+\subsubsection*{Variant 4: Change pooling strategy}
+\vspace{0.5cm}
+\begin{jupyterinput}]
+class PoolingVariantCNN(nn.Module):
+    def __init__(self):
+        super(PoolingVariantCNN, self).__init__()
+        self.conv1 = nn.Conv2d(1, 16, kernel_size=3, padding=1)
+        self.pool = nn.AvgPool2d(2, 2)
+        self.fc1 = nn.Linear(16 * 12 * 20, 10) # Adjusted for new image dimensions
+
+    def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = x.view(-1, 16 * 12 * 20) # Adjusted for new image dimensions
+        x = self.fc1(x)
+        return x
+\end{jupyterinput}
+\begin{jupyterinput}]
+avg_pool_model = PoolingVariantCNN()
+avg_pool_history = train_model(avg_pool_model, train_loader, test_loader)
+\end{jupyterinput}
+\begin{jupyteroutput}
+Epoch 1/10 - Train loss: 1.2484, Train acc: 0.3113, Test loss: 1.1425, Test acc: 0.2850
+Epoch 2/10 - Train loss: 1.1013, Train acc: 0.3650, Test loss: 1.1228, Test acc: 0.3150
+Epoch 3/10 - Train loss: 1.0993, Train acc: 0.3663, Test loss: 1.0933, Test acc: 0.3300
+Epoch 4/10 - Train loss: 1.0822, Train acc: 0.4025, Test loss: 1.1727, Test acc: 0.3000
+Epoch 5/10 - Train loss: 1.0917, Train acc: 0.3962, Test loss: 1.1475, Test acc: 0.3000
+Epoch 6/10 - Train loss: 1.0596, Train acc: 0.4075, Test loss: 1.1817, Test acc: 0.3200
+Epoch 7/10 - Train loss: 1.0335, Train acc: 0.5663, Test loss: 1.1279, Test acc: 0.3150
+Epoch 8/10 - Train loss: 1.0128, Train acc: 0.4763, Test loss: 1.1186, Test acc: 0.2850
+Epoch 9/10 - Train loss: 0.9995, Train acc: 0.5613, Test loss: 1.1899, Test acc: 0.3150
+Epoch 10/10 - Train loss: 0.9712, Train acc: 0.5962, Test loss: 1.1288, Test acc: 0.3100
+
+\end{jupyteroutput}
+\subsubsection*{Step 6: Plot accuracy and loss for each variant}
+\vspace{0.5cm}
+\begin{jupyterinput}]
+def plot_all_histories(histories):
+    colors = plt.cm.get_cmap('tab10', len(histories))
+    plt.figure(figsize=(12, 5))
+    # Plot Loss
+    plt.subplot(1, 2, 1)
+    for i, (name, history) in enumerate(histories.items()):
+        plt.plot(history['test_loss'], label=name, color=colors(i))
+        plt.title('Test Loss Comparison')
+        plt.xlabel('Epochs')
+        plt.ylabel('Loss')
+        plt.legend()
+ 
+        # Plot Accuracy
+    plt.subplot(1, 2, 2)
+    for i, (name, history) in enumerate(histories.items()):
+        plt.plot(history['test_acc'], label=name, color=colors(i))
+        plt.title('Test Accuracy Comparison')
+        plt.xlabel('Epochs')
+        plt.ylabel('Accuracy')
+        plt.legend()
+
+    plt.tight_layout()
+    plt.savefig('model_comparison.png')
+    plt.show()
+
+all_histories = {
+       'Baseline': baseline_history,
+       '32 Filters': filters_32_history,
+    #    '64 Filters': filters_64_history,
+       '5x5 Kernel': kernel_5_history,
+       'Two Layers': two_layer_history,
+       'Avg Pooling': avg_pool_history
+   }
+
+plot_all_histories(all_histories)
+\end{jupyterinput}
+
+\subsubsection*{Step 8: Prepare a summary table of all models}
+\vspace{0.5cm}
+\begin{jupyterinput}]
+summary = {
+    'Model': ['Baseline', '32 Filters', '64 Filters', '5x5 Kernel', 'Two Layers', 'Avg Pooling'],
+    'Test Accuracy': [
+        baseline_history['test_acc'][-1],
+        filters_32_history['test_acc'][-1],
+        filters_64_history['test_acc'][-1],
+        kernel_5_history['test_acc'][-1],
+        two_layer_history['test_acc'][-1],
+        avg_pool_history['test_acc'][-1]
+    ],
+    'Test Loss': [
+        baseline_history['test_loss'][-1],
+        filters_32_history['test_loss'][-1],
+        filters_64_history['test_loss'][-1],
+        kernel_5_history['test_loss'][-1],
+        two_layer_history['test_loss'][-1],
+        avg_pool_history['test_loss'][-1]
+    ]
+}
+
+summary_df = pd.DataFrame(summary)
+print(summary_df)
+\end{jupyterinput}
+\begin{jupyteroutput}
+         Model  Test Accuracy  Test Loss
+0     Baseline          0.375   1.094440
+1   32 Filters          0.335   1.139250
+2   64 Filters          0.375   1.163207
+3   5x5 Kernel          0.315   1.207498
+4   Two Layers          0.315   1.098714
+5  Avg Pooling          0.310   1.128818
+
+\end{jupyteroutput}

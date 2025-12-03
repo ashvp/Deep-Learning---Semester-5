@@ -1,0 +1,166 @@
+\documentclass[12pt, a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{listings,skins,breakable}
+
+% Enhanced Jupyter-style colors
+\definecolor{inputbg}{rgb}{0.97,0.97,0.97}
+\definecolor{outputbg}{rgb}{1,1,1}
+\definecolor{promptcolor}{rgb}{0.20,0.40,0.64}
+\definecolor{inputborder}{rgb}{0.80,0.85,0.90}
+\definecolor{outputborder}{rgb}{0.90,0.90,0.90}
+\definecolor{codeblue}{rgb}{0,0,0.6}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{promptbg}{rgb}{0.95,0.97,1.0}
+
+% Python syntax highlighting style
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{inputbg},   
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=none,                    
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4,
+    xleftmargin=0pt,
+    framexleftmargin=0pt
+}
+
+% Base style for Jupyter input cells
+\tcbset{
+    jupyterinputstyle/.style={
+        enhanced,
+        colback=inputbg,
+        colframe=inputborder,
+        listing only,
+        listing options={style=pythonstyle},
+        boxrule=1pt,
+        arc=3pt,
+        left=4pt, 
+        right=4pt, 
+        top=18pt,
+        bottom=4pt,
+        breakable,
+        before skip=8pt,
+        after skip=4pt,
+        overlay={
+            \node[anchor=north west, 
+                  fill=promptbg, 
+                  inner sep=3pt, 
+                  outer sep=0pt,
+                  text=promptcolor, 
+                  font=\ttfamily\bfseries\small,
+                  rounded corners=2pt] 
+            at ([xshift=4pt, yshift=-2pt]frame.north west) {\kvtcb Code};
+        }
+    }
+}
+
+% Base style for Jupyter output cells
+\tcbset{
+    jupyteroutputstyle/.style={
+        enhanced,
+        colback=outputbg,
+        colframe=outputborder,
+        boxrule=1pt,
+        arc=3pt,
+        left=4pt, 
+        right=4pt, 
+        top=18pt,
+        bottom=4pt,
+        breakable,
+        fontupper=\ttfamily\small,
+        before skip=0pt,
+        after skip=12pt,
+        overlay={
+            \node[anchor=north west, 
+                  fill=white, 
+                  inner sep=3pt, 
+                  outer sep=0pt,
+                  text=promptcolor, 
+                  font=\ttfamily\bfseries\small,
+                  rounded corners=2pt] 
+            at ([xshift=4pt, yshift=-2pt]frame.north west) {\kvtcb Output};
+        }
+    }
+}
+
+% Jupyter Input Cell environment
+\newtcblisting{jupyterinput}[1][]{
+    jupyterinputstyle,
+    title={#1}
+}
+
+% Jupyter Output Cell environment
+\newtcolorbox{jupyteroutput}[1][]{
+    jupyteroutputstyle,
+    title={#1}
+}
+
+% Geometry settings: Top text margin at 3cm
+\geometry{top=3cm, bottom=1in, left=1in, right=1in}
+
+% Header and Footer settings
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Deep Learning Lab Record}
+\fancyfoot[L]{Ashwin V}
+\fancyfoot[R]{Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Chapter Title Format
+\titleformat{\chapter}[display]
+  {\centering\normalfont\huge\bfseries} % Format for the whole title
+  {Assignment \thechapter}              % Label (First line)
+  {0.5em}                               % Vertical space between label and title
+  {\Huge}                               % Format for the title itself
+
+% Spacing: Left, Before, After
+% Before=0pt means it starts exactly at the top margin (3cm from edge)
+\titlespacing*{\chapter}{0pt}{0pt}{30pt}
+
+% Hyperref settings
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+
+\begin{document}
+
+\input{Lab1.tex}
+\input{Lab2.tex}
+\input{Lab3.tex}
+\input{Lab4.tex}
+\input{Lab5.tex} 
+\input{Lab6.tex}
+\input{Lab7.tex}
+\input{Lab8.tex}
+\input{Lab9.tex}
+\input{Lab10.tex}
+
+\end{document}

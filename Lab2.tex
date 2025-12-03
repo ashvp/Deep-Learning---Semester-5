@@ -1,0 +1,224 @@
+\chapter{Optimizer Comparison for Neural Network Classification}
+\fancyhead[R]{Date: 17 July, 2025}
+
+\section{Introduction}
+
+The training dynamics of neural networks can vary significantly depending on the choice of optimizer.  
+In this experiment, I trained a feedforward neural network for binary classification on a synthetic dataset and compared the performance of four different optimizers: \textbf{SGD}, \textbf{SGD with Momentum}, \textbf{RMSprop}, and \textbf{Adam}.  
+The goal was to analyze their effect on training loss and accuracy over 100 epochs.  
+
+\section{Dataset Preparation}
+
+A synthetic binary classification dataset was generated using Scikit-learn's \texttt{make\_classification} function with:
+\begin{itemize}
+    \item 1000 samples
+    \item 20 features (10 informative, 5 redundant)
+    \item 2 output classes
+\end{itemize}
+
+Preprocessing steps:
+\begin{itemize}
+    \item Train-test split: 80\% training, 20\% testing
+    \item Feature scaling using \texttt{StandardScaler}
+    \item Conversion of NumPy arrays into PyTorch tensors
+\end{itemize}
+
+\section{Model Architecture}
+
+The classification model was a fully connected neural network:
+\begin{itemize}
+    \item Input layer: 20 features
+    \item Hidden Layer 1: 128 neurons with ReLU activation
+    \item Hidden Layer 2: 64 neurons with ReLU activation
+    \item Output layer: 2 neurons (for binary classification, using CrossEntropyLoss)
+\end{itemize}
+
+\section{Training Setup}
+
+The following optimizers were compared:
+\begin{enumerate}
+    \item Stochastic Gradient Descent (SGD) with learning rate = 0.01
+    \item SGD with Momentum (\text{momentum} = 0.9)
+    \item RMSprop
+    \item Adam
+\end{enumerate}
+
+\textbf{Other settings:}
+\begin{itemize}
+    \item Loss function: CrossEntropyLoss
+    \item Epochs: 100
+    \item Batch size: full-batch gradient descent
+\end{itemize}
+
+For each optimizer, both training loss and accuracy were recorded after every epoch.  
+
+\section{Results}
+
+Figure~\ref{fig:comparison} shows the training curves for all four optimizers.  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Accuracy and Loss of Different Optimizers.png}
+    \caption{Comparison of loss (left) and accuracy (right) across different optimizers.}
+    \label{fig:comparison}
+\end{figure}
+\newpage
+\textbf{Observations:}
+\begin{itemize}
+    \item \textbf{SGD:} Slowest convergence and less stable accuracy.
+    \item \textbf{SGD with Momentum:} Improved convergence speed compared to plain SGD, smoother training curve.
+    \item \textbf{RMSprop:} Faster convergence than SGD, with moderate stability.
+    \item \textbf{Adam:} Best overall performance, showing rapid decrease in loss and highest accuracy.
+\end{itemize}
+
+\section{Discussion}
+
+The optimizer plays a crucial role in how quickly and effectively a neural network learns.  
+Plain SGD struggles with convergence on high-dimensional data, while momentum helps escape local minima. RMSprop adapts learning rates per parameter, stabilizing learning. Adam, which combines ideas from momentum and RMSprop, consistently outperformed the others in this experiment.  
+
+\section{Conclusion}
+
+This experiment demonstrated the impact of optimizer choice on neural network training. Adam emerged as the best performer, achieving the highest accuracy with the fastest convergence.  
+The results emphasize the importance of optimizer selection when training deep learning models, especially in real-world scenarios where training efficiency matters.
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\subsubsection*{Step 1: Imports and Setup}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import numpy as np
+\end{jupyterinput}
+\subsubsection*{Step 2: Load and Preprocess Dataset}
+\vspace{0.5cm}
+\begin{jupyterinput}
+X, y = make_classification(n_samples=1000, n_features=20, n_informative=10, n_redundant=5, n_classes=2, random_state=42)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+X_train_tensor = torch.tensor(X_train_scaled, dtype=torch.float32)
+y_train_tensor = torch.tensor(y_train, dtype=torch.long) 
+X_test_tensor = torch.tensor(X_test_scaled, dtype=torch.float32)
+y_test_tensor = torch.tensor(y_test, dtype=torch.long)
+\end{jupyterinput}
+\subsubsection*{Step 3: Define a Common Neural Network Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class ClassificationModel(nn.Module):
+    def __init__(self, input_features, num_classes):
+        super(ClassificationModel, self).__init__()
+        self.layer1 = nn.Linear(input_features, 128)
+        self.relu1 = nn.ReLU()
+        self.layer2 = nn.Linear(128, 64)
+        self.relu2 = nn.ReLU()
+        self.output_layer = nn.Linear(64, num_classes)
+
+    def forward(self, x):
+        x = self.layer1(x)
+        x = self.relu1(x)
+        x = self.layer2(x)
+        x = self.relu2(x)
+        x = self.output_layer(x)
+        return x
+\end{jupyterinput}
+\subsubsection*{Step 4: Train the Model with Multiple Optimizers}
+\vspace{0.5cm}
+\begin{jupyterinput}
+def train_model(optimizer_name, model, X_train, y_train):
+    criterion = nn.CrossEntropyLoss()
+    lr = 0.01
+    
+    if optimizer_name == 'SGD':
+        optimizer = optim.SGD(model.parameters(), lr=lr)
+    elif optimizer_name == 'SGD_Momentum':
+        optimizer = optim.SGD(model.parameters(), lr=lr, momentum=0.9)
+    elif optimizer_name == 'RMSprop':
+        optimizer = optim.RMSprop(model.parameters(), lr=lr)
+    elif optimizer_name == 'Adam':
+        optimizer = optim.Adam(model.parameters(), lr=lr)
+    
+    epochs = 100
+    losses = []
+    accuracies = []
+    
+    for epoch in range(epochs):
+        model.train()
+        optimizer.zero_grad()
+        outputs = model(X_train)
+        loss = criterion(outputs, y_train)
+        loss.backward()
+        optimizer.step()
+        
+        # Record loss
+        losses.append(loss.item())
+        
+        # Record accuracy
+        _, predicted = torch.max(outputs.data, 1)
+        total = y_train.size(0)
+        correct = (predicted == y_train).sum().item()
+        accuracy = 100 * correct / total
+        accuracies.append(accuracy)
+        
+    print(f'Finished Training with {optimizer_name}')
+    return losses, accuracies
+\end{jupyterinput}
+\begin{jupyterinput}
+input_features = X_train.shape[1]
+num_classes = len(np.unique(y))
+
+optimizers_to_compare = ['SGD', 'SGD_Momentum', 'RMSprop', 'Adam']
+histories = {}
+
+for opt_name in optimizers_to_compare:
+    print(f'--- Training with {opt_name} ---')
+    model = ClassificationModel(input_features, num_classes)
+    losses, accuracies = train_model(opt_name, model, X_train_tensor, y_train_tensor)
+    histories[opt_name] = {'loss': losses, 'accuracy': accuracies}
+\end{jupyterinput}
+\begin{jupyteroutput}
+--- Training with SGD ---
+Finished Training with SGD
+--- Training with SGD\\_Momentum ---
+Finished Training with SGD\\_Momentum
+--- Training with RMSprop ---
+Finished Training with RMSprop
+--- Training with Adam ---
+Finished Training with Adam
+
+\end{jupyteroutput}
+\subsubsection*{Step 5: Plot and Compare}
+\vspace{0.5cm}
+\begin{jupyterinput}
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+for opt_name in optimizers_to_compare:
+    plt.plot(histories[opt_name]['loss'], label=opt_name)
+plt.title('Loss vs. Epochs for Different Optimizers')
+plt.xlabel('Epochs')
+plt.ylabel('Loss')
+plt.legend()
+plt.grid(True)
+
+plt.subplot(1, 2, 2)
+for opt_name in optimizers_to_compare:
+    plt.plot(histories[opt_name]['accuracy'], label=opt_name)
+plt.title('Accuracy vs. Epochs for Different Optimizers')
+plt.xlabel('Epochs')
+plt.ylabel('Accuracy (%)')
+plt.legend()
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig("Accuracy and Loss of Different Optimizers")
+plt.show()
+\end{jupyterinput}

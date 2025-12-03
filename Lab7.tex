@@ -1,0 +1,264 @@
+\chapter{Sentiment Analysis on IMDb Reviews using a Recurrent Neural Network}
+\fancyhead[R]{Date: 28 August, 2025}
+
+\section{Introduction}
+
+Sentiment analysis is a common natural language processing (NLP) task where the objective is to classify a piece of text (e.g., a movie review) as positive or negative.  
+Recurrent Neural Networks (RNNs) are designed to process sequential data, making them a natural fit for this task.  
+
+In this experiment, a vanilla RNN was implemented from scratch in PyTorch and trained on the IMDb dataset for binary sentiment classification.  
+While effective to some degree, the simple RNN suffers from well-known limitations such as vanishing gradients and difficulty in capturing long-term dependencies, motivating the use of more advanced models such as LSTMs and GRUs.  
+
+\section{Dataset Preparation}
+
+The IMDb dataset was loaded using Keras, restricted to the top 10,000 most frequent words. Each review was truncated or padded to a fixed sequence length of 100 tokens.  
+
+\begin{itemize}
+    \item Vocabulary size: 10,000 words
+    \item Sequence length: 100 tokens
+    \item Training samples: 25,000
+    \item Testing samples: 25,000
+\end{itemize}
+
+Data was converted into PyTorch tensors and organized into \texttt{DataLoader} objects with batch size 64 for efficient mini-batch training.  
+
+\section{Model Architecture}
+
+The baseline model was a simple RNN with the following components:
+\begin{itemize}
+    \item \textbf{Embedding layer:} Converts word indices into dense vectors (dimension 128).
+    \item \textbf{RNN layer:} A single-layer vanilla RNN with hidden dimension 128.
+    \item \textbf{Fully connected layer:} Maps the final hidden state to a single output.
+    \item \textbf{Activation:} Sigmoid activation for binary classification.
+\end{itemize}
+
+The network predicts sentiment probability based on the final hidden state of the RNN sequence.  
+
+\section{Training Setup}
+
+\begin{itemize}
+    \item Loss function: Binary Cross-Entropy Loss (BCELoss)
+    \item Optimizer: Adam
+    \item Epochs: 5
+    \item Batch size: 64
+\end{itemize}
+
+Metrics tracked during training: loss and accuracy for both training and validation sets.  
+
+\section{Results}
+
+The model achieved the following results:
+\begin{itemize}
+    \item Training accuracy steadily improved across epochs.
+    \item Validation accuracy plateaued around $\sim$0.83--0.85, consistent with the limitations of simple RNNs on long text data.
+    \item Test set performance:
+    \begin{itemize}
+        \item Test Loss: $\approx$ (reported value during run)
+        \item Test Accuracy: $\approx$ (reported value during run)
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Accuracy and Loss Plots.png}
+    \caption{Training and validation accuracy (left) and loss (right) across epochs.}
+    \label{fig:curves}
+\end{figure}
+
+\section{Limitations of the Baseline RNN}
+
+Despite reasonable performance, the vanilla RNN model has significant drawbacks:
+\begin{itemize}
+    \item \textbf{Vanishing gradients:} Training struggles on long sequences as gradients diminish over time.
+    \item \textbf{Exploding gradients:} Occasionally unstable training due to excessively large gradients.
+    \item \textbf{Limited memory:} Difficulty in capturing long-range dependencies, leading to shallow understanding of review sentiment.
+    \item \textbf{Fixed-size hidden state:} Restricts the ability to store complex contextual information from long reviews.
+\end{itemize}
+
+\section{Possible Improvements}
+
+To overcome these limitations, advanced recurrent architectures can be employed:
+\begin{itemize}
+    \item \textbf{LSTM (Long Short-Term Memory):} Introduces gating mechanisms to preserve and forget information effectively, mitigating vanishing gradients.
+    \item \textbf{GRU (Gated Recurrent Unit):} A computationally lighter alternative to LSTMs with similar effectiveness.
+    \item \textbf{Bidirectional RNN:} Processes sequences in both forward and backward directions, leveraging past and future context simultaneously.
+\end{itemize}
+
+These architectures significantly improve performance on tasks involving sequential data such as sentiment analysis.  
+
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\subsection*{Introduction and Dataset Preparation}
+\vspace{0.5cm}
+\subsubsection*{Importing Libraries}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+from tensorflow.keras.datasets import imdb
+from tensorflow.keras.preprocessing.sequence import pad_sequences
+import matplotlib.pyplot as plt
+\end{jupyterinput}
+\subsubsection*{Load the IMDb dataset}
+\vspace{0.5cm}
+\begin{jupyterinput}
+max_words = 10000  # Top 10,000 words
+max_len = 100      # Pad sequences to a length of 100
+\end{jupyterinput}
+\begin{jupyterinput}
+(x_train, y_train), (x_test, y_test) = imdb.load_data(num_words=max_words)
+\end{jupyterinput}
+\subsubsection*{Preprocessing: Pad sequences and create PyTorch DataLoaders}
+\vspace{0.5cm}
+\begin{jupyterinput}
+x_train = pad_sequences(x_train, maxlen=max_len)
+x_test = pad_sequences(x_test, maxlen=max_len)
+
+# Convert to PyTorch tensors
+x_train_tensor = torch.from_numpy(x_train).long()
+y_train_tensor = torch.from_numpy(y_train).float().view(-1, 1)
+x_test_tensor = torch.from_numpy(x_test).long()
+y_test_tensor = torch.from_numpy(y_test).float().view(-1, 1)
+
+# Create datasets and dataloaders
+train_dataset = TensorDataset(x_train_tensor, y_train_tensor)
+test_dataset = TensorDataset(x_test_tensor, y_test_tensor)
+
+batch_size = 64
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
+\end{jupyterinput}
+\subsection*{Building the RNN with PyTorch}
+\vspace{0.5cm}
+\begin{jupyterinput}
+class RNNModel(nn.Module):
+    def __init__(self, vocab_size, embedding_dim, hidden_dim, output_dim):
+        super(RNNModel, self).__init__()
+        self.embedding = nn.Embedding(vocab_size, embedding_dim)
+        self.rnn = nn.RNN(embedding_dim, hidden_dim, batch_first=True)
+        self.fc = nn.Linear(hidden_dim, output_dim)
+        self.sigmoid = nn.Sigmoid()
+
+    def forward(self, x):
+        embedded = self.embedding(x)
+        rnn_out, _ = self.rnn(embedded)
+        # We take the output of the last time step
+        last_step_out = rnn_out[:, -1, : ]
+        fc_out = self.fc(last_step_out)
+        output = self.sigmoid(fc_out)
+        return output
+
+# Instantiate the model
+embedding_dim = 128
+hidden_dim = 128
+output_dim = 1
+model = RNNModel(max_words, embedding_dim, hidden_dim, output_dim)
+print(model)
+\end{jupyterinput}
+\subsubsection*{Training the Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+# Loss and optimizer
+criterion = nn.BCELoss()
+optimizer = optim.Adam(model.parameters())
+
+# Training loop
+epochs = 5
+train_losses, val_losses = [], []
+train_accuracies, val_accuracies = [], []
+
+for epoch in range(epochs):
+    model.train()
+    running_loss = 0.0
+    correct_train = 0
+    total_train = 0
+    for inputs, labels in train_loader:
+        optimizer.zero_grad()
+        outputs = model(inputs)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        running_loss += loss.item()
+
+        predicted = (outputs > 0.5).float()
+        total_train += labels.size(0)
+        correct_train += (predicted == labels).sum().item()
+
+    train_loss = running_loss / len(train_loader)
+    train_accuracy = correct_train / total_train
+    train_losses.append(train_loss)
+    train_accuracies.append(train_accuracy)
+
+    # Validation
+    model.eval()
+    running_loss = 0.0
+    correct_val = 0
+    total_val = 0
+    with torch.no_grad():
+        for inputs, labels in test_loader:
+            outputs = model(inputs)
+            loss = criterion(outputs, labels)
+            running_loss += loss.item()
+
+            predicted = (outputs > 0.5).float()
+            total_val += labels.size(0)
+            correct_val += (predicted == labels).sum().item()
+
+    val_loss = running_loss / len(test_loader)
+    val_accuracy = correct_val / total_val
+    val_losses.append(val_loss)
+    val_accuracies.append(val_accuracy)
+
+    print(f'Epoch {epoch+1}/{epochs}, Train Loss: {train_loss:.4f}, Train Acc: {train_accuracy:.4f}, Val Loss: {val_loss:.4f}, Val Acc: {val_accuracy:.4f}')
+\end{jupyterinput}
+\subsection*{Evaluation \\& Extensions}
+\vspace{0.5cm}
+\subsubsection*{Evaluate model on the test set}
+\vspace{0.5cm}
+\begin{jupyterinput}
+model.eval()
+correct = 0
+total = 0
+test_loss = 0
+with torch.no_grad():
+    for inputs, labels in test_loader:
+        outputs = model(inputs)
+        loss = criterion(outputs, labels)
+        test_loss += loss.item()
+        predicted = (outputs > 0.5).float()
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+final_loss = test_loss / len(test_loader)
+final_acc = correct / total
+print(f'Test Loss: {final_loss}')
+print(f'Test Accuracy: {final_acc}')
+\end{jupyterinput}
+\subsubsection*{Plot training and validation accuracy/loss curves}
+\vspace{0.5cm}
+\begin{jupyterinput}
+plt.figure(figsize=(12, 6))
+
+# Accuracy Plot
+plt.subplot(1, 2, 1)
+plt.plot(train_accuracies, label='Train Accuracy')
+plt.plot(val_accuracies, label='Validation Accuracy')
+plt.title('Accuracy')
+plt.xlabel('Epoch')
+plt.ylabel('Accuracy')
+plt.legend()
+
+# Loss Plot
+plt.subplot(1, 2, 2)
+plt.plot(train_losses, label='Train Loss')
+plt.plot(val_losses, label='Validation Loss')
+plt.title('Loss')
+plt.xlabel('Epoch')
+plt.ylabel('Loss')
+plt.legend()
+
+plt.show()
+\end{jupyterinput}

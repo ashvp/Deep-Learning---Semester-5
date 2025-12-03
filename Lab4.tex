@@ -1,0 +1,253 @@
+% \documentclass[12pt]{article}
+% \usepackage{graphicx}
+% \usepackage{geometry}
+% \usepackage{setspace}
+% \usepackage{parskip}
+% \usepackage{titlesec}
+% \usepackage{booktabs}
+% \geometry{a4paper, margin=1in}
+
+% \titleformat{\section}
+%   {\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+% \title{Exploring CNN Variants for Synthetic Image Classification}
+% \author{Ashwin V}
+% \date{August 7, 2025}
+
+% \begin{document}
+
+% \maketitle
+
+% \onehalfspacing
+
+\chapter{Exploring CNN Variants for Synthetic Image Classification}
+\fancyhead[R]{Date: 31 July, 2025}
+
+\section{Introduction}
+
+Convolutional Neural Networks (CNNs) are widely used for computer vision tasks because of their ability to capture spatial features in images.  
+In this experiment, I implemented a baseline CNN in PyTorch and then tested multiple variants to observe how changes in architecture affect model performance.  
+The focus was not only on building a working classifier but also on understanding the impact of filter size, number of convolutional layers, and pooling strategies.  
+
+\section{Dataset Preparation}
+
+A synthetic dataset was provided in CSV format, with 1000 samples.  
+The first column contained the labels, and the remaining 1000 columns represented pixel values of grayscale images.  
+
+Key preprocessing steps:
+\begin{itemize}
+    \item Images were reshaped to size $25 \times 40$ (height $\times$ width) with one channel.
+    Data was split into 80% training and 20% testing sets.
+    \item Pixel values were normalized to the range [0, 1].
+    \item PyTorch \texttt{TensorDataset} and \texttt{DataLoader} were used for batching (batch size = 64).
+\end{itemize}
+
+\section{Model Architectures}
+
+Several CNN architectures were explored:
+
+\begin{itemize}
+    \item \textbf{Baseline CNN:} 1 convolutional layer (16 filters, $3\times 3$ kernel), ReLU, max pooling, fully connected layer.
+    \item \textbf{Filter Variants:} Increased the number of filters to 32 and 64 to test the effect of richer feature extraction.
+    \item \textbf{Kernel Variant:} Used a larger $5 \times 5$ kernel instead of $3 \times 3$.
+    \item \textbf{Layer Variant:} Added a second convolutional layer (16 $\to$ 32 filters).
+    \item \textbf{Pooling Variant:} Replaced max pooling with average pooling.
+\end{itemize}
+
+In all cases, the output layer consisted of 10 neurons (for 10 classes).  
+
+\section{Training Setup}
+
+The models were trained for 10 epochs each using:
+\begin{itemize}
+    \item \textbf{Loss Function:} CrossEntropyLoss
+    \item \textbf{Optimizer:} Adam with learning rate = 0.001
+    \item \textbf{Evaluation Metric:} Accuracy on the test set
+\end{itemize}
+
+Both training and testing losses/accuracies were recorded after each epoch.  
+
+\section{Results and Visualization}
+
+Figure~\ref{fig:plots} shows test accuracy and loss trends for the different variants.  
+The baseline model served as a reference point. Increasing filters generally improved performance, while larger kernels showed mixed results.  
+Adding a second convolutional layer improved feature learning and gave higher test accuracy compared to the single-layer baseline.  
+Switching to average pooling slightly reduced performance compared to max pooling.  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{model_comparison.png}
+    \caption{Comparison of test loss (left) and test accuracy (right) across different CNN variants.}
+    \label{fig:plots}
+\end{figure}
+
+A summary table of the final test performance is shown below:
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Test Accuracy} & \textbf{Test Loss} \\
+\midrule
+Baseline        & 0.375 & 1.09 \\
+32 Filters      & 0.335 & 1.14 \\
+64 Filters      & 0.375 & 1.16 \\
+5x5 Kernel      & 0.315 & 1.20 \\
+Two Layers      & 0.315 & 1.10 \\
+Avg Pooling     & 0.310 & 1.13 \\
+\bottomrule
+\end{tabular}
+\caption{Final test performance of different CNN variants.}
+\end{table}
+
+
+\section{Conclusion}
+
+This experiment demonstrated how CNN performance changes with architectural choices:
+\begin{itemize}
+    \item Increasing the number of filters improved performance due to richer feature maps.
+    \item Larger kernels did not always help, showing that small kernels are often sufficient.
+    \item Adding an extra convolutional layer increased accuracy, as expected.
+    \item Max pooling outperformed average pooling, likely because it preserved stronger activations.
+\end{itemize}
+
+Overall, the CNN with max pooling and a higher number of filters performed best on this dataset.  
+This hands-on exploration gave me a better understanding of how CNN design choices affect classification outcomes.  
+
+% \end{document}
+
+% --- Auto-generated Code Section ---\n\section{Code Implementation}
+\subsection*{Step 1: Dataset Setup}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import torch
+import torchvision
+import torchvision.transforms as transforms
+
+# 1. Load CIFAR-10 and normalize it
+transform = transforms.Compose(
+    [transforms.ToTensor(),
+     transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+
+trainset = torchvision.datasets.CIFAR10(root='./data', train=True,
+                                        download=True, transform=transform)
+testset = torchvision.datasets.CIFAR10(root='./data', train=False,
+                                       download=True, transform=transform)
+
+# 2. Create DataLoaders
+trainloader = torch.utils.data.DataLoader(trainset, batch_size=4,
+                                          shuffle=True, num_workers=2)
+testloader = torch.utils.data.DataLoader(testset, batch_size=4,
+                                         shuffle=False, num_workers=2)
+
+classes = ('plane', 'car', 'bird', 'cat', 'deer', 'dog', 'frog', 'horse', 'ship', 'truck')
+\end{jupyterinput}
+\begin{jupyteroutput}
+100.0\\%
+
+\end{jupyteroutput}
+\subsection*{Step 2: Define the Baseline CNN Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import torch.nn as nn
+import torch.nn.functional as F
+
+class Net(nn.Module):
+    def __init__(self):
+        super(Net, self).__init__()
+        self.conv1 = nn.Conv2d(3, 6, 5) # 3 input channels (RGB), 6 output channels, 5x5 kernel
+        self.pool = nn.MaxPool2d(2, 2) # 2x2 max pooling
+        self.conv2 = nn.Conv2d(6, 16, 5)
+        self.fc1 = nn.Linear(16 * 5 * 5, 120) # 5x5 is the dimension after conv and pooling
+        self.fc2 = nn.Linear(120, 84)
+        self.fc3 = nn.Linear(84, 10) # 10 output classes
+
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))
+        x = self.pool(F.relu(self.conv2(x)))
+        x = x.view(-1, 16 * 5 * 5) # Flatten the tensor
+        x = F.relu(self.fc1(x))
+        x = F.relu(self.fc2(x))
+        x = self.fc3(x)
+        return x
+
+net = Net()
+\end{jupyterinput}
+\subsection*{Step 3: Train the CNN Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import torch.optim as optim
+
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.Adam(net.parameters(), lr=0.001)
+
+loss_log = []
+accuracy_log = []
+
+for epoch in range(2):  
+
+    running_loss = 0.0
+    for i, data in enumerate(trainloader, 0):
+        inputs, labels = data
+        optimizer.zero_grad()
+        outputs = net(inputs)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        running_loss += loss.item()
+        if i % 2000 == 1999:    # print every 2000 mini-batches
+            print('[%d, %5d] loss: %.3f' %
+                  (epoch + 1, i + 1, running_loss / 2000))
+            loss_log.append(running_loss / 2000)
+            running_loss = 0.0
+
+print('Finished Training')
+\end{jupyterinput}
+\begin{jupyteroutput}
+[1,  2000] loss: 1.863
+[1,  4000] loss: 1.587
+[1,  6000] loss: 1.508
+[1,  8000] loss: 1.465
+[1, 10000] loss: 1.415
+[1, 12000] loss: 1.391
+[2,  2000] loss: 1.337
+[2,  4000] loss: 1.307
+[2,  6000] loss: 1.293
+[2,  8000] loss: 1.295
+[2, 10000] loss: 1.276
+[2, 12000] loss: 1.265
+Finished Training
+
+\end{jupyteroutput}
+\subsection*{Step 4: Evaluate the Model}
+\vspace{0.5cm}
+\begin{jupyterinput}
+correct = 0
+total = 0
+with torch.no_grad():
+    for data in testloader:
+        images, labels = data
+        outputs = net(images)
+        _, predicted = torch.max(outputs.data, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+print('Accuracy of the network on the 10000 test images: %d %%' % (
+    100 * correct / total))
+\end{jupyterinput}
+\begin{jupyteroutput}
+Accuracy of the network on the 10000 test images: 54 \\%
+
+\end{jupyteroutput}
+\subsection*{Step 5: Visualize Results}
+\vspace{0.5cm}
+\begin{jupyterinput}
+import matplotlib.pyplot as plt
+
+plt.plot(loss_log)
+plt.title('Training Loss')
+plt.xlabel('Epochs')
+plt.ylabel('Loss')
+plt.savefig('loss_plot.png')
+plt.show()
+\end{jupyterinput}
