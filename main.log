@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.3)  3 DEC 2025 19:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.12.3)  3 DEC 2025 22:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1030,11 +1030,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab2.tex:97: Undefined control sequence.
+Lab2.tex:100: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.97 \end{jupyterinput}
-                       
+l.100 \end{jupyterinput}
+                        
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1052,10 +1052,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [10]
-Lab2.tex:113: Undefined control sequence.
+Lab2.tex:116: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.113 \end{jupyterinput}
+l.116 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1066,10 +1066,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab2.tex:133: Undefined control sequence.
+Lab2.tex:136: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.133 \end{jupyterinput}
+l.136 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1088,10 +1088,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [11]
-Lab2.tex:174: Undefined control sequence.
+Lab2.tex:177: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.174 \end{jupyterinput}
+l.177 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1102,10 +1102,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab2.tex:187: Undefined control sequence.
+Lab2.tex:190: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.187 \end{jupyterinput}
+l.190 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1121,10 +1121,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [12]
-Lab2.tex:187: Undefined control sequence.
+Lab2.tex:190: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.187 \end{jupyterinput}
+l.190 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1132,26 +1132,26 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab2.tex:191: Missing $ inserted.
+Lab2.tex:194: Missing $ inserted.
 <inserted text> 
                 $
-l.191 --- Training with SGD\\_
+l.194 --- Training with SGD\\_
                               Momentum ---
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab2.tex:197: Missing $ inserted.
+Lab2.tex:200: Missing $ inserted.
 <inserted text> 
                 $
-l.197 
+l.200 
       
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab2.tex:198: Undefined control sequence.
+Lab2.tex:201: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.198 \end{jupyteroutput}
+l.201 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1162,10 +1162,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab2.tex:224: Undefined control sequence.
+Lab2.tex:227: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.224 \end{jupyterinput}
+l.227 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1194,7 +1194,7 @@ Overfull \hbox (13.76811pt too wide) in paragraph at lines 25--27
 
 LaTeX Warning: Reference `fig:regularizers' on page 15 undefined on input line 54.
 
-<Different Regularizers.png, id=343, 1011.78pt x 722.7pt>
+<Different Regularizers.png, id=344, 1011.78pt x 722.7pt>
 File: Different Regularizers.png Graphic file (type png)
 <use Different Regularizers.png>
 Package pdftex.def Info: Different Regularizers.png  used on input line 58.
@@ -1213,11 +1213,11 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab3.tex:97: Undefined control sequence.
+Lab3.tex:100: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.97 \end{jupyterinput}
-                       
+l.100 \end{jupyterinput}
+                        
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
 misspelled it (e.g., `\hobx'), type `I' and the correct
@@ -1232,24 +1232,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [16 <./Different Regularizers.png>]
-Lab3.tex:97: Undefined control sequence.
+Lab3.tex:100: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.97 \end{jupyterinput}
-                       
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-\openout5 = `main.listing'.
-
-(main.listing)
-Lab3.tex:113: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
-                                                  Code}; 
-l.113 \end{jupyterinput}
+l.100 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1260,10 +1246,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab3.tex:132: Undefined control sequence.
+Lab3.tex:116: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.132 \end{jupyterinput}
+l.116 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1274,6 +1260,17 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
+Lab3.tex:135: Undefined control sequence.
+\tcb@overlay@first ...t]frame.north west) {\kvtcb 
+                                                  Code}; 
+l.135 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1282,10 +1279,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [17]
-Lab3.tex:155: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+Lab3.tex:135: Undefined control sequence.
+\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.155 \end{jupyterinput}
+l.135 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1296,10 +1293,24 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab3.tex:186: Undefined control sequence.
+Lab3.tex:158: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+                                                  Code}; 
+l.158 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+\openout5 = `main.listing'.
+
+(main.listing)
+Lab3.tex:189: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.186 \end{jupyterinput}
+l.189 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1315,10 +1326,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [18]
-Lab3.tex:186: Undefined control sequence.
+Lab3.tex:189: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.186 \end{jupyterinput}
+l.189 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1329,10 +1340,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab3.tex:218: Undefined control sequence.
+Lab3.tex:221: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.218 \end{jupyterinput}
+l.221 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1348,10 +1359,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [19]
-Lab3.tex:218: Undefined control sequence.
+Lab3.tex:221: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.218 \end{jupyterinput}
+l.221 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1360,14 +1371,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 220--224
+Underfull \hbox (badness 10000) in paragraph at lines 223--227
 []\OT1/cmtt/m/n/10.95 Training Baseline Model... Training L2 Regularized Model... Training L1
  []
 
-Lab3.tex:225: Undefined control sequence.
+Lab3.tex:228: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.225 \end{jupyteroutput}
+l.228 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1378,10 +1389,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab3.tex:245: Undefined control sequence.
+Lab3.tex:248: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.245 \end{jupyterinput}
+l.248 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1405,7 +1416,7 @@ Chapter 4.
 
 LaTeX Warning: Reference `fig:plots' on page 22 undefined on input line 72.
 
-<model_comparison.png, id=523, 867.24pt x 361.35pt>
+<model_comparison.png, id=525, 867.24pt x 361.35pt>
 File: model_comparison.png Graphic file (type png)
 <use model_comparison.png>
 Package pdftex.def Info: model_comparison.png  used on input line 79.
@@ -1424,10 +1435,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab4.tex:144: Undefined control sequence.
+Lab4.tex:147: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.144 \end{jupyterinput}
+l.147 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1443,10 +1454,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [23]
-Lab4.tex:144: Undefined control sequence.
+Lab4.tex:147: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.144 \end{jupyterinput}
+l.147 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1455,14 +1466,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 146--147
+Underfull \hbox (badness 10000) in paragraph at lines 149--150
 
  []
 
-Lab4.tex:148: Undefined control sequence.
+Lab4.tex:151: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.148 \end{jupyteroutput}
+l.151 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1473,10 +1484,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab4.tex:175: Undefined control sequence.
+Lab4.tex:178: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.175 \end{jupyterinput}
+l.178 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1495,10 +1506,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [24]
-Lab4.tex:205: Undefined control sequence.
+Lab4.tex:208: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.205 \end{jupyterinput}
+l.208 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1507,24 +1518,24 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 207--220
+Underfull \hbox (badness 10000) in paragraph at lines 210--223
 []\OT1/cmtt/m/n/10.95 loss: 1.863 [1, 4000] loss: 1.587 [1, 6000] loss: 1.508 [1, 8000] loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 207--220
+Underfull \hbox (badness 10000) in paragraph at lines 210--223
 \OT1/cmtt/m/n/10.95 1.465 [1, 10000] loss: 1.415 [1, 12000] loss: 1.391 [2, 2000] loss: 1.337
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 207--220
+Underfull \hbox (badness 10000) in paragraph at lines 210--223
 \OT1/cmtt/m/n/10.95 [2, 4000] loss: 1.307 [2, 6000] loss: 1.293 [2, 8000] loss: 1.295 [2,
  []
 
-Lab4.tex:221: Undefined control sequence.
+Lab4.tex:224: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.221 \end{jupyteroutput}
+l.224 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1535,10 +1546,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab4.tex:237: Undefined control sequence.
+Lab4.tex:240: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.237 \end{jupyterinput}
+l.240 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1554,10 +1565,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [25]
-Lab4.tex:237: Undefined control sequence.
+Lab4.tex:240: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.237 \end{jupyterinput}
+l.240 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1566,14 +1577,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 239--240
+Underfull \hbox (badness 10000) in paragraph at lines 242--243
 
  []
 
-Lab4.tex:241: Undefined control sequence.
+Lab4.tex:244: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.241 \end{jupyteroutput}
+l.244 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1584,10 +1595,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab4.tex:253: Undefined control sequence.
+Lab4.tex:256: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.253 \end{jupyterinput}
+l.256 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1629,10 +1640,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab5.tex:132: Undefined control sequence.
+Lab5.tex:135: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.132 \end{jupyterinput}
+l.135 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1643,10 +1654,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:151: Undefined control sequence.
+Lab5.tex:154: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.151 \end{jupyterinput}
+l.154 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1662,10 +1673,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [29]
-Lab5.tex:151: Undefined control sequence.
+Lab5.tex:154: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.151 \end{jupyterinput}
+l.154 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1676,10 +1687,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:167: Undefined control sequence.
+Lab5.tex:170: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.167 \end{jupyterinput}
+l.170 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1690,10 +1701,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:206: Undefined control sequence.
+Lab5.tex:209: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.206 \end{jupyterinput}
+l.209 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1709,10 +1720,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [30]
-Lab5.tex:206: Undefined control sequence.
+Lab5.tex:209: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.206 \end{jupyterinput}
+l.209 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1723,10 +1734,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:210: Undefined control sequence.
+Lab5.tex:213: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.210 \end{jupyterinput}
+l.213 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1735,69 +1746,69 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 []\OT1/cmtt/m/n/10.95 Epoch 1/10 - Train loss: 1.2526, Train acc: 0.3575, Test loss: 1.1047,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 Test acc: 0.3300 Epoch 2/10 - Train loss: 1.0839, Train acc: 0.4338,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 Test loss: 1.1246, Test acc: 0.3050 Epoch 3/10 - Train loss: 1.0767,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 Train acc: 0.3962, Test loss: 1.1819, Test acc: 0.3200 Epoch 4/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 loss: 1.0470, Train acc: 0.4325, Test loss: 1.1492, Test acc: 0.3050
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 Epoch 5/10 - Train loss: 1.0297, Train acc: 0.4888, Test loss: 1.2156,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 Test acc: 0.3000 Epoch 6/10 - Train loss: 1.0011, Train acc: 0.4512, Test
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 loss: 1.1251, Test acc: 0.3250 Epoch 7/10 - Train loss: 0.9697, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 acc: 0.5900, Test loss: 1.1453, Test acc: 0.3550 Epoch 8/10 - Train loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 0.9261, Train acc: 0.7113, Test loss: 1.0990, Test acc: 0.3050 Epoch 9/10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 - Train loss: 0.8781, Train acc: 0.7963, Test loss: 1.1171, Test acc:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 212--222
+Underfull \hbox (badness 10000) in paragraph at lines 215--225
 \OT1/cmtt/m/n/10.95 0.3450 Epoch 10/10 - Train loss: 0.8686, Train acc: 0.6637, Test loss:
  []
 
-Lab5.tex:223: Undefined control sequence.
+Lab5.tex:226: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Output}; 
-l.223 \end{jupyteroutput}
+l.226 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1813,10 +1824,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [31]
-Lab5.tex:223: Undefined control sequence.
+Lab5.tex:226: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Output}; 
-l.223 \end{jupyteroutput}
+l.226 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1827,10 +1838,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:239: Undefined control sequence.
+Lab5.tex:242: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.239 \end{jupyterinput}
+l.242 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1841,10 +1852,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:246: Undefined control sequence.
+Lab5.tex:249: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.246 \end{jupyterinput}
+l.249 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1853,129 +1864,129 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 []\OT1/cmtt/m/n/10.95 Epoch 1/10 - Train loss: 1.2762, Train acc: 0.2850, Test loss: 1.1256,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test acc: 0.3150 Epoch 2/10 - Train loss: 1.0868, Train acc: 0.3738,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test loss: 1.0927, Test acc: 0.3000 Epoch 3/10 - Train loss: 1.0625,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Train acc: 0.4363, Test loss: 1.0795, Test acc: 0.4200 Epoch 4/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 loss: 1.0196, Train acc: 0.5300, Test loss: 1.2034, Test acc: 0.3050
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Epoch 5/10 - Train loss: 0.9698, Train acc: 0.5725, Test loss: 1.0858,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test acc: 0.4200 Epoch 6/10 - Train loss: 0.9025, Train acc: 0.8037,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test loss: 1.1243, Test acc: 0.3200 Epoch 7/10 - Train loss: 0.8351,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Train acc: 0.8037, Test loss: 1.1279, Test acc: 0.3050 Epoch 8/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 loss: 0.7889, Train acc: 0.8337, Test loss: 1.2151, Test acc: 0.3150
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Epoch 9/10 - Train loss: 0.7763, Train acc: 0.6813, Test loss: 1.2774,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test acc: 0.3150 Epoch 10/10 - Train loss: 0.7663, Train acc: 0.7163,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test loss: 1.1392, Test acc: 0.3350 Epoch 1/10 - Train loss: 1.3022,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Train acc: 0.3287, Test loss: 1.1983, Test acc: 0.3900 Epoch 2/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 loss: 1.1438, Train acc: 0.3538, Test loss: 1.1312, Test acc: 0.3850
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Epoch 3/10 - Train loss: 1.0753, Train acc: 0.4037, Test loss: 1.1666,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test acc: 0.3000 Epoch 4/10 - Train loss: 0.9858, Train acc: 0.5312,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test loss: 1.1349, Test acc: 0.3250 Epoch 5/10 - Train loss: 0.9269,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Train acc: 0.5925, Test loss: 1.1748, Test acc: 0.3150 Epoch 6/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 loss: 0.8676, Train acc: 0.5925, Test loss: 1.1183, Test acc: 0.3700
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Epoch 7/10 - Train loss: 0.7600, Train acc: 0.8150, Test loss: 1.0981,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 Test acc: 0.3750 Epoch 8/10 - Train loss: 0.7079, Train acc: 0.7913, Test
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 loss: 1.1927, Test acc: 0.3350 Epoch 9/10 - Train loss: 0.6330, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 248--268
+Underfull \hbox (badness 10000) in paragraph at lines 251--271
 \OT1/cmtt/m/n/10.95 acc: 0.9012, Test loss: 1.1424, Test acc: 0.3250 Epoch 10/10 - Train
  []
 
-Lab5.tex:269: Undefined control sequence.
+Lab5.tex:272: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Output}; 
-l.269 \end{jupyteroutput}
+l.272 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -1991,10 +2002,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [32]
-Lab5.tex:269: Undefined control sequence.
+Lab5.tex:272: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Output}; 
-l.269 \end{jupyteroutput}
+l.272 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2005,10 +2016,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:285: Undefined control sequence.
+Lab5.tex:288: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.285 \end{jupyterinput}
+l.288 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2019,10 +2030,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:289: Undefined control sequence.
+Lab5.tex:292: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.289 \end{jupyterinput}
+l.292 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2031,75 +2042,64 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 []\OT1/cmtt/m/n/10.95 Epoch 1/10 - Train loss: 1.2788, Train acc: 0.3387, Test loss: 1.1127,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 Test acc: 0.3300 Epoch 2/10 - Train loss: 1.0995, Train acc: 0.3663,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 Test loss: 1.1310, Test acc: 0.3000 Epoch 3/10 - Train loss: 1.0547,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 Train acc: 0.4238, Test loss: 1.1268, Test acc: 0.2900 Epoch 4/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 loss: 1.0308, Train acc: 0.5225, Test loss: 1.1235, Test acc: 0.3150
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 Epoch 5/10 - Train loss: 1.0057, Train acc: 0.5262, Test loss: 1.1034,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 Test acc: 0.3350 Epoch 6/10 - Train loss: 0.9563, Train acc: 0.7612, Test
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 loss: 1.1092, Test acc: 0.2950 Epoch 7/10 - Train loss: 0.9202, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 acc: 0.6175, Test loss: 1.1636, Test acc: 0.2900 Epoch 8/10 - Train loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 0.8850, Train acc: 0.6975, Test loss: 1.0795, Test acc: 0.3500 Epoch 9/10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 - Train loss: 0.8542, Train acc: 0.7338, Test loss: 1.1300, Test acc:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 291--301
+Underfull \hbox (badness 10000) in paragraph at lines 294--304
 \OT1/cmtt/m/n/10.95 0.2850 Epoch 10/10 - Train loss: 0.8561, Train acc: 0.6787, Test loss:
  []
-
-Lab5.tex:302: Undefined control sequence.
-\tcb@overlay@first ...t]frame.north west) {\kvtcb 
-                                                  Output}; 
-l.302 \end{jupyteroutput}
-                         
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2109,10 +2109,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [33]
-Lab5.tex:302: Undefined control sequence.
-\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+Lab5.tex:305: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.302 \end{jupyteroutput}
+l.305 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2123,10 +2123,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:320: Undefined control sequence.
+Lab5.tex:323: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.320 \end{jupyterinput}
+l.323 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2137,10 +2137,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:324: Undefined control sequence.
+Lab5.tex:327: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.324 \end{jupyterinput}
+l.327 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2149,75 +2149,64 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 []\OT1/cmtt/m/n/10.95 Epoch 1/10 - Train loss: 1.4015, Train acc: 0.3137, Test loss: 1.0921,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 Test acc: 0.3650 Epoch 2/10 - Train loss: 1.1161, Train acc: 0.3375,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 Test loss: 1.1908, Test acc: 0.3150 Epoch 3/10 - Train loss: 1.1238,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 Train acc: 0.3475, Test loss: 1.1296, Test acc: 0.3000 Epoch 4/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 loss: 1.1093, Train acc: 0.3337, Test loss: 1.1261, Test acc: 0.3000
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 Epoch 5/10 - Train loss: 1.0976, Train acc: 0.3663, Test loss: 1.2049,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 Test acc: 0.3000 Epoch 6/10 - Train loss: 1.1015, Train acc: 0.3475, Test
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 loss: 1.0904, Test acc: 0.3850 Epoch 7/10 - Train loss: 1.0914, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 acc: 0.3375, Test loss: 1.1078, Test acc: 0.3050 Epoch 8/10 - Train loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 1.0926, Train acc: 0.4188, Test loss: 1.0913, Test acc: 0.3200 Epoch 9/10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 - Train loss: 1.0807, Train acc: 0.4425, Test loss: 1.1454, Test acc:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 326--336
+Underfull \hbox (badness 10000) in paragraph at lines 329--339
 \OT1/cmtt/m/n/10.95 0.3000 Epoch 10/10 - Train loss: 1.0770, Train acc: 0.4175, Test loss:
  []
-
-Lab5.tex:337: Undefined control sequence.
-\tcb@overlay@first ...t]frame.north west) {\kvtcb 
-                                                  Output}; 
-l.337 \end{jupyteroutput}
-                         
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2227,10 +2216,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [34]
-Lab5.tex:337: Undefined control sequence.
-\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+Lab5.tex:340: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.337 \end{jupyteroutput}
+l.340 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2241,10 +2230,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:353: Undefined control sequence.
+Lab5.tex:356: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.353 \end{jupyterinput}
+l.356 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2255,10 +2244,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:357: Undefined control sequence.
+Lab5.tex:360: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.357 \end{jupyterinput}
+l.360 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2267,69 +2256,69 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 []\OT1/cmtt/m/n/10.95 Epoch 1/10 - Train loss: 1.2484, Train acc: 0.3113, Test loss: 1.1425,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 Test acc: 0.2850 Epoch 2/10 - Train loss: 1.1013, Train acc: 0.3650,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 Test loss: 1.1228, Test acc: 0.3150 Epoch 3/10 - Train loss: 1.0993,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 Train acc: 0.3663, Test loss: 1.0933, Test acc: 0.3300 Epoch 4/10 - Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 loss: 1.0822, Train acc: 0.4025, Test loss: 1.1727, Test acc: 0.3000
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 Epoch 5/10 - Train loss: 1.0917, Train acc: 0.3962, Test loss: 1.1475,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 Test acc: 0.3000 Epoch 6/10 - Train loss: 1.0596, Train acc: 0.4075, Test
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 loss: 1.1817, Test acc: 0.3200 Epoch 7/10 - Train loss: 1.0335, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 acc: 0.5663, Test loss: 1.1279, Test acc: 0.3150 Epoch 8/10 - Train loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 1.0128, Train acc: 0.4763, Test loss: 1.1186, Test acc: 0.2850 Epoch 9/10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 - Train loss: 0.9995, Train acc: 0.5613, Test loss: 1.1899, Test acc:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 359--369
+Underfull \hbox (badness 10000) in paragraph at lines 362--372
 \OT1/cmtt/m/n/10.95 0.3150 Epoch 10/10 - Train loss: 0.9712, Train acc: 0.5962, Test loss:
  []
 
-Lab5.tex:370: Undefined control sequence.
+Lab5.tex:373: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Output}; 
-l.370 \end{jupyteroutput}
+l.373 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2345,10 +2334,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [35]
-Lab5.tex:370: Undefined control sequence.
+Lab5.tex:373: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Output}; 
-l.370 \end{jupyteroutput}
+l.373 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2359,10 +2348,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:409: Undefined control sequence.
+Lab5.tex:412: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.409 \end{jupyterinput}
+l.412 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2378,10 +2367,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [36]
-Lab5.tex:409: Undefined control sequence.
+Lab5.tex:412: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.409 \end{jupyterinput}
+l.412 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2392,10 +2381,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab5.tex:436: Undefined control sequence.
+Lab5.tex:439: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.436 \end{jupyterinput}
+l.439 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2404,19 +2393,19 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 438--445
+Underfull \hbox (badness 10000) in paragraph at lines 441--448
 []\OT1/cmtt/m/n/10.95 Model Test Accuracy Test Loss 0 Baseline 0.375 1.094440 1 32 Filters 0.335
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 438--445
+Underfull \hbox (badness 10000) in paragraph at lines 441--448
 \OT1/cmtt/m/n/10.95 1.139250 2 64 Filters 0.375 1.163207 3 5x5 Kernel 0.315 1.207498 4 Two
  []
 
-Lab5.tex:446: Undefined control sequence.
+Lab5.tex:449: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.446 \end{jupyteroutput}
+l.449 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2451,12 +2440,12 @@ LaTeX Warning: Reference `fig:acc' on page 40 undefined on input line 83.
 
 LaTeX Warning: Reference `fig:loss' on page 40 undefined on input line 83.
 
-<Accuracy vs Loss.png, id=920, 883.1394pt x 325.9377pt>
+<Accuracy vs Loss.png, id=934, 883.1394pt x 325.9377pt>
 File: Accuracy vs Loss.png Graphic file (type png)
 <use Accuracy vs Loss.png>
 Package pdftex.def Info: Accuracy vs Loss.png  used on input line 87.
 (pdftex.def)             Requested size: 407.66833pt x 150.45535pt.
-<Loss.png, id=921, 877.3578pt x 325.9377pt>
+<Loss.png, id=935, 877.3578pt x 325.9377pt>
 File: Loss.png Graphic file (type png)
 <use Loss.png>
 Package pdftex.def Info: Loss.png  used on input line 95.
@@ -2480,10 +2469,10 @@ Overfull \hbox (55.72589pt too wide) in paragraph at lines 106--115
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:150: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+Lab6.tex:153: Undefined control sequence.
+\tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.150 \end{jupyterinput}
+l.153 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2491,10 +2480,29 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab6.tex:151: Misplaced alignment tab character &.
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[41]
+Lab6.tex:153: Undefined control sequence.
+\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+                                                  Code}; 
+l.153 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Lab6.tex:154: Misplaced alignment tab character &.
 <recently read> &
                  
-l.151 ...tep 1 \\& 2: Load and preprocess dataset}
+l.154 ...tep 1 \\& 2: Load and preprocess dataset}
                                                   
 I can't figure out why you would want to use a tab mark
 here. If you just want an ampersand, the remedy is
@@ -2506,18 +2514,10 @@ might try typing `S' now just to see what is salvageable.
 \openout5 = `main.listing'.
 
 (main.listing)
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[41]
-Lab6.tex:165: Undefined control sequence.
+Lab6.tex:168: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.165 \end{jupyterinput}
+l.168 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2526,14 +2526,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 167--168
+Underfull \hbox (badness 10000) in paragraph at lines 170--171
 
  []
 
-Lab6.tex:169: Undefined control sequence.
+Lab6.tex:172: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.169 \end{jupyteroutput}
+l.172 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2544,10 +2544,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:191: Undefined control sequence.
+Lab6.tex:194: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.191 \end{jupyterinput}
+l.194 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2563,10 +2563,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [42]
-Lab6.tex:191: Undefined control sequence.
+Lab6.tex:194: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.191 \end{jupyterinput}
+l.194 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2577,10 +2577,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:234: Undefined control sequence.
+Lab6.tex:237: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.234 \end{jupyterinput}
+l.237 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2596,10 +2596,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [43]
-Lab6.tex:234: Undefined control sequence.
+Lab6.tex:237: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.234 \end{jupyterinput}
+l.237 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2610,10 +2610,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:238: Undefined control sequence.
+Lab6.tex:241: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.238 \end{jupyterinput}
+l.241 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2622,64 +2622,39 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 []\OT1/cmtt/m/n/10.95 Baseline - Epoch 1/5 - Train loss: 1.8384, Train acc: 0.3380, Val loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 \OT1/cmtt/m/n/10.95 1.5674, Val acc: 0.4451 Baseline - Epoch 2/5 - Train loss: 1.5028, Train
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 \OT1/cmtt/m/n/10.95 acc: 0.4660, Val loss: 1.4481, Val acc: 0.4817 Baseline - Epoch 3/5 -
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 \OT1/cmtt/m/n/10.95 Train loss: 1.3780, Train acc: 0.5066, Val loss: 1.3514, Val acc: 0.5168
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 \OT1/cmtt/m/n/10.95 Baseline - Epoch 4/5 - Train loss: 1.2911, Train acc: 0.5379, Val loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 240--245
+Underfull \hbox (badness 10000) in paragraph at lines 243--248
 \OT1/cmtt/m/n/10.95 1.3046, Val acc: 0.5328 Baseline - Epoch 5/5 - Train loss: 1.2186, Train
  []
 
-Lab6.tex:246: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
-                                                  Output}; 
-l.246 \end{jupyteroutput}
-                         
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-\openout5 = `main.listing'.
-
-(main.listing)
 Lab6.tex:249: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
-                                                  Code}; 
-l.249 \end{jupyterinput}
-                        
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-Lab6.tex:252: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.252 \end{jupyteroutput}
+l.249 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2690,10 +2665,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:259: Undefined control sequence.
+Lab6.tex:252: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.259 \end{jupyterinput}
+l.252 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2701,16 +2676,20 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
+Lab6.tex:255: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+                                                  Output}; 
+l.255 \end{jupyteroutput}
+                         
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
-Underfull \hbox (badness 10000) in paragraph at lines 262--264
-[]\OT1/cmtt/m/n/10.95 MobileNetV2 - Epoch 1/5 - Train loss: 0.4219, Train acc: 0.8583, Val loss:
- []
+\openout5 = `main.listing'.
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--264
-\OT1/cmtt/m/n/10.95 0.2103, Val acc: 0.9319 MobileNetV2 - Epoch 2/5 - Train loss: 0.1860,
- []
-
+(main.listing)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2719,10 +2698,31 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [44]
-Lab6.tex:265: Undefined control sequence.
+Lab6.tex:262: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+                                                  Code}; 
+l.262 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 265--267
+[]\OT1/cmtt/m/n/10.95 MobileNetV2 - Epoch 1/5 - Train loss: 0.4219, Train acc: 0.8583, Val loss:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 265--267
+\OT1/cmtt/m/n/10.95 0.2103, Val acc: 0.9319 MobileNetV2 - Epoch 2/5 - Train loss: 0.1860,
+ []
+
+Lab6.tex:268: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.265 \end{jupyteroutput}
+l.268 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2733,10 +2733,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:272: Undefined control sequence.
+Lab6.tex:275: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.272 \end{jupyterinput}
+l.275 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2747,10 +2747,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab6.tex:296: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+Lab6.tex:299: Undefined control sequence.
+\tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.296 \end{jupyterinput}
+l.299 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2758,9 +2758,6 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-\openout5 = `main.listing'.
-
-(main.listing)
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2769,10 +2766,24 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [45]
-Lab6.tex:309: Undefined control sequence.
+Lab6.tex:299: Undefined control sequence.
+\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+                                                  Code}; 
+l.299 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+\openout5 = `main.listing'.
+
+(main.listing)
+Lab6.tex:312: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.309 \end{jupyterinput}
+l.312 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2793,7 +2804,7 @@ Chapter 7.
 [47
 
 ]
-<Accuracy and Loss Plots.png, id=1093, 735.7086pt x 395.3169pt>
+<Accuracy and Loss Plots.png, id=1111, 735.7086pt x 395.3169pt>
 File: Accuracy and Loss Plots.png Graphic file (type png)
 <use Accuracy and Loss Plots.png>
 Package pdftex.def Info: Accuracy and Loss Plots.png  used on input line 63.
@@ -2813,10 +2824,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab7.tex:104: Undefined control sequence.
+Lab7.tex:107: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.104 \end{jupyterinput}
+l.107 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2832,24 +2843,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [49 <./Accuracy and Loss Plots.png>]
-Lab7.tex:104: Undefined control sequence.
+Lab7.tex:107: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.104 \end{jupyterinput}
-                        
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
-\openout5 = `main.listing'.
-
-(main.listing)
-Lab7.tex:110: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
-                                                  Code}; 
-l.110 \end{jupyterinput}
+l.107 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2874,10 +2871,24 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab7.tex:133: Undefined control sequence.
+Lab7.tex:116: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.133 \end{jupyterinput}
+l.116 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+\openout5 = `main.listing'.
+
+(main.listing)
+Lab7.tex:136: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+                                                  Code}; 
+l.136 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2896,10 +2907,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [50]
-Lab7.tex:160: Undefined control sequence.
+Lab7.tex:163: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.160 \end{jupyterinput}
+l.163 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2909,20 +2920,20 @@ and I'll forget about whatever was undefined.
 
 \openout5 = `main.listing'.
 
-Lab7.tex:164: Illegal parameter number in definition of \next.
+Lab7.tex:167: Illegal parameter number in definition of \next.
 <to be read again> 
                    }
-l.164 #
+l.167 #
         Loss and optimizer
 You meant to type ## instead of #, right?
 Or maybe a } was forgotten somewhere earlier, and things
 are all screwed up? I'm going to assume that you meant ##.
 
 (main.listing)
-Lab7.tex:216: Undefined control sequence.
+Lab7.tex:219: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.216 \end{jupyterinput}
+l.219 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2938,10 +2949,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [51]
-Lab7.tex:216: Undefined control sequence.
+Lab7.tex:219: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.216 \end{jupyterinput}
+l.219 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2949,10 +2960,10 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab7.tex:217: Misplaced alignment tab character &.
+Lab7.tex:220: Misplaced alignment tab character &.
 <recently read> &
                  
-l.217 \subsection*{Evaluation \\& Extensions}
+l.220 \subsection*{Evaluation \\& Extensions}
                                              
 I can't figure out why you would want to use a tab mark
 here. If you just want an ampersand, the remedy is
@@ -2972,10 +2983,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [52]
-Lab7.tex:239: Undefined control sequence.
+Lab7.tex:242: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.239 \end{jupyterinput}
+l.242 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -2986,10 +2997,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab7.tex:264: Undefined control sequence.
+Lab7.tex:267: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.264 \end{jupyterinput}
+l.267 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3005,10 +3016,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [53]
-Lab7.tex:264: Undefined control sequence.
+Lab7.tex:267: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.264 \end{jupyterinput}
+l.267 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3035,7 +3046,7 @@ File: omscmr.fd 2024/11/19 v2.5n Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <12> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 38.
-<RNN vs LSTM vs GRU.png, id=1289, 729.927pt x 506.6127pt>
+<RNN vs LSTM vs GRU.png, id=1308, 729.927pt x 506.6127pt>
 File: RNN vs LSTM vs GRU.png Graphic file (type png)
 <use RNN vs LSTM vs GRU.png>
 Package pdftex.def Info: RNN vs LSTM vs GRU.png  used on input line 66.
@@ -3058,10 +3069,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab8.tex:121: Undefined control sequence.
+Lab8.tex:123: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.121 \end{jupyterinput}
+l.123 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3072,17 +3083,6 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:128: Undefined control sequence.
-\tcb@overlay@first ...t]frame.north west) {\kvtcb 
-                                                  Code}; 
-l.128 \end{jupyterinput}
-                        
-The control sequence at the end of the top line
-of your error message was never \def'ed. If you have
-misspelled it (e.g., `\hobx'), type `I' and the correct
-spelling (e.g., `I\hbox'). Otherwise just continue,
-and I'll forget about whatever was undefined.
-
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -3091,10 +3091,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [57]
-Lab8.tex:128: Undefined control sequence.
-\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+Lab8.tex:130: Undefined control sequence.
+\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.128 \end{jupyterinput}
+l.130 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3105,10 +3105,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:135: Undefined control sequence.
+Lab8.tex:137: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.135 \end{jupyterinput}
+l.137 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3119,10 +3119,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:143: Undefined control sequence.
+Lab8.tex:145: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.143 \end{jupyterinput}
+l.145 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3133,10 +3133,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:151: Undefined control sequence.
+Lab8.tex:153: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.151 \end{jupyterinput}
+l.153 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3147,10 +3147,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:156: Undefined control sequence.
+Lab8.tex:158: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.156 \end{jupyterinput}
+l.158 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3169,10 +3169,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [58]
-Lab8.tex:161: Undefined control sequence.
+Lab8.tex:163: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.161 \end{jupyterinput}
+l.163 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3183,10 +3183,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:200: Undefined control sequence.
+Lab8.tex:202: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.200 \end{jupyterinput}
+l.202 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3202,10 +3202,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [59]
-Lab8.tex:200: Undefined control sequence.
+Lab8.tex:202: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.200 \end{jupyterinput}
+l.202 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3216,10 +3216,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:213: Undefined control sequence.
+Lab8.tex:215: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.213 \end{jupyterinput}
+l.215 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3230,10 +3230,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:219: Undefined control sequence.
+Lab8.tex:221: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.219 \end{jupyterinput}
+l.221 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3244,10 +3244,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:227: Undefined control sequence.
+Lab8.tex:229: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.227 \end{jupyterinput}
+l.229 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3266,10 +3266,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [60]
-Lab8.tex:232: Undefined control sequence.
+Lab8.tex:234: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.232 \end{jupyterinput}
+l.234 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3280,10 +3280,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:238: Undefined control sequence.
+Lab8.tex:240: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.238 \end{jupyterinput}
+l.240 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3294,10 +3294,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:255: Undefined control sequence.
+Lab8.tex:257: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.255 \end{jupyterinput}
+l.257 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3308,10 +3308,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:272: Undefined control sequence.
+Lab8.tex:274: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.272 \end{jupyterinput}
+l.274 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3327,10 +3327,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [61]
-Lab8.tex:272: Undefined control sequence.
+Lab8.tex:274: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.272 \end{jupyterinput}
+l.274 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3341,10 +3341,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:289: Undefined control sequence.
+Lab8.tex:291: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.289 \end{jupyterinput}
+l.291 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3355,10 +3355,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:294: Undefined control sequence.
+Lab8.tex:296: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.294 \end{jupyterinput}
+l.296 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3369,10 +3369,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:301: Undefined control sequence.
+Lab8.tex:303: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.301 \end{jupyterinput}
+l.303 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3383,10 +3383,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:306: Undefined control sequence.
+Lab8.tex:308: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.306 \end{jupyterinput}
+l.308 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3405,10 +3405,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [62]
-Lab8.tex:323: Undefined control sequence.
+Lab8.tex:325: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.323 \end{jupyterinput}
+l.325 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3419,10 +3419,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:328: Undefined control sequence.
+Lab8.tex:330: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.328 \end{jupyterinput}
+l.330 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3433,10 +3433,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:336: Undefined control sequence.
+Lab8.tex:338: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.336 \end{jupyterinput}
+l.338 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3447,10 +3447,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab8.tex:352: Undefined control sequence.
+Lab8.tex:354: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.352 \end{jupyterinput}
+l.354 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3466,10 +3466,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [63]
-Lab8.tex:352: Undefined control sequence.
+Lab8.tex:354: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.352 \end{jupyterinput}
+l.354 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3496,12 +3496,12 @@ LaTeX Warning: Reference `fig:loss' on page 66 undefined on input line 76.
 
 LaTeX Warning: Reference `fig:reconstruction' on page 66 undefined on input line 76.
 
-<Training Loss.png, id=1570, 636.6987pt x 395.3169pt>
+<Training Loss.png, id=1593, 636.6987pt x 395.3169pt>
 File: Training Loss.png Graphic file (type png)
 <use Training Loss.png>
 Package pdftex.def Info: Training Loss.png  used on input line 80.
 (pdftex.def)             Requested size: 362.37569pt x 224.99516pt.
-<Reconstruction.png, id=1571, 616.4631pt x 506.6127pt>
+<Reconstruction.png, id=1594, 616.4631pt x 506.6127pt>
 File: Reconstruction.png Graphic file (type png)
 <use Reconstruction.png>
 Package pdftex.def Info: Reconstruction.png  used on input line 87.
@@ -3523,10 +3523,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab9.tex:131: Undefined control sequence.
+Lab9.tex:134: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.131 \end{jupyterinput}
+l.134 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3545,10 +3545,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [67 <./Reconstruction.png>]
-Lab9.tex:135: Undefined control sequence.
+Lab9.tex:138: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.135 \end{jupyterinput}
+l.138 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3556,73 +3556,73 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab9.tex:137: Missing $ inserted.
+Lab9.tex:140: Missing $ inserted.
 <inserted text> 
                 $
-l.137    label   pixel\\_
+l.140    label   pixel\\_
                          0   pixel\\_1   pixel\\_2   pixel\\_3   pixel\\_4  ...
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab9.tex:143: Missing $ inserted.
+Lab9.tex:146: Missing $ inserted.
 <inserted text> 
                 $
-l.143 
+l.146 
       
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
 
-Overfull \hbox (924.85603pt too wide) in paragraph at lines 136--143
+Overfull \hbox (924.85603pt too wide) in paragraph at lines 139--146
 \OML/cmm/m/it/10.95 textbackslash[]\OT1/cmr/m/n/10.95 090\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3256000\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9825020\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8672750\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7873890\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0578250\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 824325190\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5777250\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1655210\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5201740\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4164980\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7101000\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 764430280\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1648310\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5626230\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8696080\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2319270\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4275020\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 425522370\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4886890\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2014940\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4080400\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 6823370\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2789340\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 132711400\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 6506750\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9065320\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9806740\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4788350\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1210170\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 236503$ 
  []
 
-Lab9.tex:144: Missing $ inserted.
+Lab9.tex:147: Missing $ inserted.
 <inserted text> 
                 $
-l.144     pixel\\_
+l.147     pixel\\_
                   6   pixel\\_7   pixel\\_8  ...  pixel\\_774  pixel\\_775  ...
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab9.tex:150: Missing $ inserted.
+Lab9.tex:153: Missing $ inserted.
 <inserted text> 
                 $
-l.150 
+l.153 
       
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
 
-Overfull \hbox (943.10608pt too wide) in paragraph at lines 144--150
+Overfull \hbox (943.10608pt too wide) in paragraph at lines 147--153
 \OML/cmm/m/it/10.95 textbackslash[]\OT1/cmr/m/n/10.95 00\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8793060\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7502420\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 619493\OML/cmm/m/it/10.95 :::\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7474420\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8444160\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 78840210\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 6446730\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2914070\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 102242\OML/cmm/m/it/10.95 :::\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 6420000\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8044820\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 32520320\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4611780\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8581750\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 852775\OML/cmm/m/it/10.95 :::\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7822860\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3225650\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 97359630\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9258130\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1636440\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 642049\OML/cmm/m/it/10.95 :::\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4707550\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4340320\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 02791440\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8233970\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4604560\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 403261\OML/cmm/m/it/10.95 :::\OT1/cmr/m/n/10.95 0\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4535750\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7598970\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 822095$ 
  []
 
-Lab9.tex:151: Missing $ inserted.
+Lab9.tex:154: Missing $ inserted.
 <inserted text> 
                 $
-l.151    pixel\\_
+l.154    pixel\\_
                  777  pixel\\_778  pixel\\_779  pixel\\_780  pixel\\_781  pi...
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab9.tex:157: Missing $ inserted.
+Lab9.tex:160: Missing $ inserted.
 <inserted text> 
                 $
-l.157 
+l.160 
       
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
 
-Overfull \hbox (1053.63274pt too wide) in paragraph at lines 151--157
+Overfull \hbox (1053.63274pt too wide) in paragraph at lines 154--160
 []\OT1/cmr/m/n/10.95 8300\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3485230\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8795180\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 4276340\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1317900\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0327300\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8313950\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 63164510\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0198370\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8297040\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8872150\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0914690\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3246200\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7111720\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 67831220\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 7311740\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3381950\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0820720\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2221550\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3087610\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9650430\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 71364630\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3234430\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0980730\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 0332770\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2505350\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 9252500\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 3606230\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 95005040\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 1455410\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 5103190\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 2787190\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8647680\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 8799820\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 6095210\OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 006262$ 
  []
 
-Lab9.tex:159: Undefined control sequence.
+Lab9.tex:162: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.159 \end{jupyteroutput}
+l.162 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3633,10 +3633,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab9.tex:168: Undefined control sequence.
+Lab9.tex:171: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.168 \end{jupyterinput}
+l.171 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3655,10 +3655,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [68]
-Lab9.tex:233: Undefined control sequence.
+Lab9.tex:236: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.233 \end{jupyterinput}
+l.236 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3674,10 +3674,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [69]
-Lab9.tex:233: Undefined control sequence.
+Lab9.tex:236: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.233 \end{jupyterinput}
+l.236 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3686,24 +3686,24 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--246
+Underfull \hbox (badness 10000) in paragraph at lines 238--249
 []\OT1/cmtt/m/n/10.95 Epoch [1/10], Loss: 0.0836 Epoch [2/10], Loss: 0.0835 Epoch [3/10], Loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--246
+Underfull \hbox (badness 10000) in paragraph at lines 238--249
 \OT1/cmtt/m/n/10.95 0.0835 Epoch [4/10], Loss: 0.0835 Epoch [5/10], Loss: 0.0834 Epoch [6/10],
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 235--246
+Underfull \hbox (badness 10000) in paragraph at lines 238--249
 \OT1/cmtt/m/n/10.95 Loss: 0.0834 Epoch [7/10], Loss: 0.0834 Epoch [8/10], Loss: 0.0834 Epoch
  []
 
-Lab9.tex:247: Undefined control sequence.
+Lab9.tex:250: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.247 \end{jupyteroutput}
+l.250 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3714,10 +3714,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab9.tex:259: Undefined control sequence.
+Lab9.tex:262: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.259 \end{jupyterinput}
+l.262 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3726,14 +3726,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 261--263
+Underfull \hbox (badness 10000) in paragraph at lines 264--266
 []\OT1/cmtt/m/n/10.95 Shape of original data: torch.Size([5000, 784]) Shape of latent
  []
 
-Lab9.tex:264: Undefined control sequence.
+Lab9.tex:267: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.264 \end{jupyteroutput}
+l.267 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3752,10 +3752,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [70]
-Lab9.tex:276: Undefined control sequence.
+Lab9.tex:279: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.276 \end{jupyterinput}
+l.279 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3766,10 +3766,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab9.tex:322: Undefined control sequence.
+Lab9.tex:325: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.322 \end{jupyterinput}
+l.325 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3785,10 +3785,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [71]
-Lab9.tex:322: Undefined control sequence.
+Lab9.tex:325: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.322 \end{jupyterinput}
+l.325 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3799,10 +3799,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab9.tex:354: Undefined control sequence.
+Lab9.tex:357: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.354 \end{jupyterinput}
+l.357 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3818,10 +3818,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [72]
-Lab9.tex:354: Undefined control sequence.
+Lab9.tex:357: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.354 \end{jupyterinput}
+l.357 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3842,7 +3842,7 @@ Chapter 10.
 [74
 
 ]
-<Reconstruction - AutoEncoders.png, id=1803, 614.295pt x 395.3169pt>
+<Reconstruction - AutoEncoders.png, id=1831, 614.295pt x 395.3169pt>
 File: Reconstruction - AutoEncoders.png Graphic file (type png)
 <use Reconstruction - AutoEncoders.png>
 Package pdftex.def Info: Reconstruction - AutoEncoders.png  used on input line 103.
@@ -3851,7 +3851,7 @@ Package pdftex.def Info: Reconstruction - AutoEncoders.png  used on input line 1
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<Confusion Matrix.png, id=1804, 469.0323pt x 395.3169pt>
+<Confusion Matrix.png, id=1832, 469.0323pt x 395.3169pt>
 File: Confusion Matrix.png Graphic file (type png)
 <use Confusion Matrix.png>
 Package pdftex.def Info: Confusion Matrix.png  used on input line 110.
@@ -3878,10 +3878,29 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 \openout5 = `main.listing'.
 
  (main.listing)
-Lab10.tex:175: Undefined control sequence.
-\tcb@overlay@unbroken ...rame.north west) {\kvtcb 
+Lab10.tex:178: Undefined control sequence.
+\tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.175 \end{jupyterinput}
+l.178 \end{jupyterinput}
+                        
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
+
+[77 <./Confusion Matrix.png>]
+Lab10.tex:178: Undefined control sequence.
+\tcb@overlay@last ...pt]frame.north west) {\kvtcb 
+                                                  Code}; 
+l.178 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3892,18 +3911,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
-
-[77 <./Confusion Matrix.png>]
-Lab10.tex:197: Undefined control sequence.
+Lab10.tex:200: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.197 \end{jupyterinput}
+l.200 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3912,14 +3923,14 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 199--201
+Underfull \hbox (badness 10000) in paragraph at lines 202--204
 []\OT1/cmtt/m/n/10.95 Training data shape (normal only): torch.Size([3600, 20]) Testing data
  []
 
-Lab10.tex:202: Undefined control sequence.
+Lab10.tex:205: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.202 \end{jupyteroutput}
+l.205 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3930,10 +3941,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab10.tex:240: Undefined control sequence.
+Lab10.tex:243: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.240 \end{jupyterinput}
+l.243 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3949,10 +3960,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [78]
-Lab10.tex:240: Undefined control sequence.
+Lab10.tex:243: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.240 \end{jupyterinput}
+l.243 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3960,26 +3971,26 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab10.tex:244: Missing $ inserted.
+Lab10.tex:247: Missing $ inserted.
 <inserted text> 
                 $
-l.244     (0): Linear(in\\_
+l.247     (0): Linear(in\\_
                            features=20, out\\_features=128, bias=True)
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab10.tex:262: Missing $ inserted.
+Lab10.tex:265: Missing $ inserted.
 <inserted text> 
                 $
-l.262 
+l.265 
       
 I've inserted a begin-math/end-math symbol since I think
 you left one out. Proceed, with fingers crossed.
 
-Lab10.tex:263: Undefined control sequence.
+Lab10.tex:266: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.263 \end{jupyteroutput}
+l.266 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -3998,10 +4009,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [79]
-Lab10.tex:302: Undefined control sequence.
+Lab10.tex:305: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.302 \end{jupyterinput}
+l.305 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4010,29 +4021,29 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--316
+Underfull \hbox (badness 10000) in paragraph at lines 307--319
 []\OT1/cmtt/m/n/10.95 Starting training... Epoch [10/100], Loss: 0.1497 Epoch [20/100], Loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--316
+Underfull \hbox (badness 10000) in paragraph at lines 307--319
 \OT1/cmtt/m/n/10.95 0.0762 Epoch [30/100], Loss: 0.0787 Epoch [40/100], Loss: 0.0492 Epoch
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--316
+Underfull \hbox (badness 10000) in paragraph at lines 307--319
 \OT1/cmtt/m/n/10.95 [50/100], Loss: 0.0447 Epoch [60/100], Loss: 0.0473 Epoch [70/100], Loss:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 304--316
+Underfull \hbox (badness 10000) in paragraph at lines 307--319
 \OT1/cmtt/m/n/10.95 0.0480 Epoch [80/100], Loss: 0.0451 Epoch [90/100], Loss: 0.0344 Epoch
  []
 
-Lab10.tex:317: Undefined control sequence.
+Lab10.tex:320: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.317 \end{jupyteroutput}
+l.320 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4051,10 +4062,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [80]
-Lab10.tex:343: Undefined control sequence.
+Lab10.tex:346: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.343 \end{jupyterinput}
+l.346 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4063,19 +4074,19 @@ spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 345--349
+Underfull \hbox (badness 10000) in paragraph at lines 348--352
 []\OT1/cmtt/m/n/10.95 Mean reconstruction error for normal data: 0.0432 Standard deviation of
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 345--349
+Underfull \hbox (badness 10000) in paragraph at lines 348--352
 \OT1/cmtt/m/n/10.95 reconstruction error for normal data: 0.0332 Anomaly detection threshold:
  []
 
-Lab10.tex:350: Undefined control sequence.
+Lab10.tex:353: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.350 \end{jupyteroutput}
+l.353 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4086,10 +4097,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab10.tex:383: Undefined control sequence.
+Lab10.tex:386: Undefined control sequence.
 \tcb@overlay@first ...t]frame.north west) {\kvtcb 
                                                   Code}; 
-l.383 \end{jupyterinput}
+l.386 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4105,10 +4116,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-2.49998pt}.
 
 [81]
-Lab10.tex:383: Undefined control sequence.
+Lab10.tex:386: Undefined control sequence.
 \tcb@overlay@last ...pt]frame.north west) {\kvtcb 
                                                   Code}; 
-l.383 \end{jupyterinput}
+l.386 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4116,10 +4127,10 @@ misspelled it (e.g., `\hobx'), type `I' and the correct
 spelling (e.g., `I\hbox'). Otherwise just continue,
 and I'll forget about whatever was undefined.
 
-Lab10.tex:393: Undefined control sequence.
+Lab10.tex:396: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Output}; 
-l.393 \end{jupyteroutput}
+l.396 \end{jupyteroutput}
                          
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4130,10 +4141,10 @@ and I'll forget about whatever was undefined.
 \openout5 = `main.listing'.
 
 (main.listing)
-Lab10.tex:403: Undefined control sequence.
+Lab10.tex:406: Undefined control sequence.
 \tcb@overlay@unbroken ...rame.north west) {\kvtcb 
                                                   Code}; 
-l.403 \end{jupyterinput}
+l.406 \end{jupyterinput}
                         
 The control sequence at the end of the top line
 of your error message was never \def'ed. If you have
@@ -4168,20 +4179,20 @@ Package rerunfilecheck Warning: File `main.out' has changed.
 
 Package rerunfilecheck Info: Checksums for `main.out':
 (rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  99741E4C2F321F392A8F641E650DB915;12603.
+(rerunfilecheck)             After:  120709341A7016ADF39B9B3C20D76984;16710.
  ) 
 Here is how much of TeX's memory you used:
- 29209 strings out of 467871
- 568755 string characters out of 5414504
- 1543961 words of memory out of 5000000
- 55776 multiletter control sequences out of 15000+600000
+ 29239 strings out of 467871
+ 569092 string characters out of 5414504
+ 1573961 words of memory out of 5000000
+ 55777 multiletter control sequences out of 15000+600000
  635535 words of font info for 68 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  98i,11n,108p,1225b,1785s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ashwi_jkggm6w\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tctt1095.pk> <C:\Users\ashwi_jkggm6w\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmitt10.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb><C:/Users/ashwi_jkggm6w/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on main.pdf (82 pages, 1575755 bytes).
+Output written on main.pdf (82 pages, 1579660 bytes).
 PDF statistics:
- 2400 PDF objects out of 2487 (max. 8388607)
- 1692 named destinations out of 1728 (max. 500000)
+ 2435 PDF objects out of 2487 (max. 8388607)
+ 1721 named destinations out of 1728 (max. 500000)
  78 words of extra memory for PDF output out of 10000 (max. 10000000)
 

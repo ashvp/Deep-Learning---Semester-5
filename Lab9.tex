@@ -23,7 +23,7 @@
 \chapter{Autoencoders for Dimensionality Reduction on MNIST}
 \fancyhead[R]{Date: 25 September, 2025}
 
-\section*{Introduction}
+\section{Introduction}
 
 Dimensionality reduction is a critical step in machine learning, enabling more efficient computation and visualization of high-dimensional data.  
 While methods such as PCA rely on linear transformations, autoencoders use neural networks to learn non-linear latent representations.  
@@ -31,7 +31,7 @@ While methods such as PCA rely on linear transformations, autoencoders use neura
 In this lab, an autoencoder was implemented on the MNIST dataset to compress 784-dimensional images into a lower-dimensional latent space and reconstruct them back.  
 The goal was to evaluate how well the compressed features preserved the underlying structure of the data.
 
-\section*{Dataset Preparation}
+\section{Dataset Preparation}
 
 The MNIST dataset consists of grayscale images of handwritten digits (0--9).  
 
@@ -42,7 +42,7 @@ The MNIST dataset consists of grayscale images of handwritten digits (0--9).
     \item Normalization: Pixel values scaled to $[0,1]$
 \end{itemize}
 
-\section*{Model Architecture}
+\section{Model Architecture}
 
 The autoencoder consists of two parts:
 
@@ -61,7 +61,7 @@ The autoencoder consists of two parts:
     \item Dense layer: 784 neurons, Sigmoid activation (reshape to $28 \times 28$)
 \end{itemize}
 
-\section*{Training Setup}
+\section{Training Setup}
 
 \begin{itemize}
     \item Loss function: Mean Squared Error
@@ -71,7 +71,7 @@ The autoencoder consists of two parts:
     \item Framework: Keras with TensorFlow backend
 \end{itemize}
 
-\section*{Results and Visualization}
+\section{Results and Visualization}
 
 Figures~\ref{fig:loss} and \ref{fig:reconstruction} show the training loss curve and reconstructed samples.
 
@@ -107,7 +107,7 @@ Compression Ratio & 24.5:1 \\
 \label{tab:comparison}
 \end{table}
 
-\section*{Discussion}
+\section{Discussion}
 
 \begin{itemize}
     \item The autoencoder effectively reduced input dimensionality from 784 to 32 while retaining essential digit features.
@@ -115,7 +115,7 @@ Compression Ratio & 24.5:1 \\
     \item Compared to PCA, the autoencoder captures non-linear structures, making it better suited for complex data.
 \end{itemize}
 
-\section*{Conclusion}
+\section{Conclusion}
 
 Autoencoders provide an efficient way to compress and reconstruct high-dimensional data.  
 On MNIST, the model achieved strong reconstruction quality with a significant dimensionality reduction.  
@@ -125,6 +125,9 @@ This latent space can be further used for tasks such as clustering, visualizatio
 
 
 % --- Auto-generated Code Section ---\n\section{Code Implementation}
+
+\section{Code Implementation}
+
 \begin{jupyterinput}[In [1]:]
 import torch.nn as nn
 import pandas as pd

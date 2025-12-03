@@ -22,7 +22,7 @@
 \chapter{CNN Transfer Learning with MobileNet and ResNet}
 \fancyhead[R]{Date: 21 August, 2025}
 
-\section*{Introduction}
+\section{Introduction}
 
 Transfer learning is a powerful deep learning technique where pre-trained models are fine-tuned on a new dataset. This allows us to leverage learned representations from large-scale datasets such as ImageNet and adapt them to smaller or domain-specific tasks.  
 In this lab, I compared three approaches to image classification on the CIFAR-10 dataset:  
@@ -34,7 +34,7 @@ In this lab, I compared three approaches to image classification on the CIFAR-10
 
 The goal was to understand the trade-offs between custom models and transfer learning approaches in terms of accuracy, training time, and model size.
 
-\section*{Dataset Preparation}
+\section{Dataset Preparation}
 
 The CIFAR-10 dataset contains 60,000 color images (32x32 pixels) across 10 categories such as airplanes, cars, dogs, and cats. For compatibility with MobileNet and ResNet, which require larger inputs, images were resized to 224x224.
 
@@ -46,7 +46,7 @@ Preprocessing steps:
     \item Data loaders were created with batch size = 32 and shuffling for training data.
 \end{itemize}
 
-\section*{Model Architectures}
+\section{Model Architectures}
 
 \textbf{Baseline CNN:}
 \begin{itemize}
@@ -67,7 +67,7 @@ Preprocessing steps:
     \item Final fully connected layer replaced with a 10-class output layer.
 \end{itemize}
 
-\section*{Training Setup}
+\section{Training Setup}
 
 \begin{itemize}
     \item Loss function: CrossEntropyLoss.
@@ -78,7 +78,7 @@ Preprocessing steps:
 \end{itemize}
 
 \newpage
-\section*{Results and Visualization}
+\section{Results and Visualization}
 
 Figures~\ref{fig:acc} and \ref{fig:loss} show training/validation accuracy and loss trends for all three models.
 
@@ -118,7 +118,7 @@ ResNet50 & 0.96 & 2633 & 23.53 \\
 
 
 
-\section*{Discussion}
+\section{Discussion}
 
 \begin{itemize}
     \item \textbf{Baseline CNN:} Struggled to achieve competitive accuracy due to its shallow architecture and lack of pre-trained features.
@@ -128,7 +128,7 @@ ResNet50 & 0.96 & 2633 & 23.53 \\
 
 These results highlight the effectiveness of transfer learning for image classification tasks. While deeper models like ResNet50 yield higher accuracy, lighter architectures such as MobileNetV2 can be preferable in real-world applications where memory and compute are limited.
 
-\section*{Conclusion}
+\section{Conclusion}
 
 This lab clearly demonstrated that transfer learning significantly boosts performance compared to training a CNN from scratch. MobileNetV2 and ResNet50 both leveraged pre-trained ImageNet features to outperform the baseline model by a large margin. ResNet50 was the most accurate, whereas MobileNetV2 offered the best balance of accuracy, model size, and training speed.
 
@@ -136,6 +136,9 @@ This lab clearly demonstrated that transfer learning significantly boosts perfor
 
 
 % --- Auto-generated Code Section ---\n\section{Code Implementation}
+
+\section{Code Implementation}
+
 \begin{jupyterinput}
 import torch
 import torch.nn as nn

@@ -23,13 +23,13 @@
 \chapter{Exploring CNN Variants for Synthetic Image Classification}
 \fancyhead[R]{Date: 7 August, 2025}
 
-\section*{Introduction}
+\section{Introduction}
 
 Convolutional Neural Networks (CNNs) are widely used for computer vision tasks because of their ability to capture spatial features in images.  
 In this experiment, I implemented a baseline CNN in PyTorch and then tested multiple variants to observe how changes in architecture affect model performance.  
 The focus was not only on building a working classifier but also on understanding the impact of filter size, number of convolutional layers, and pooling strategies.  
 
-\section*{Dataset Preparation}
+\section{Dataset Preparation}
 
 A synthetic dataset was provided in CSV format, with 1000 samples.  
 The first column contained the labels, and the remaining 1000 columns represented pixel values of grayscale images.  
@@ -42,7 +42,7 @@ Key preprocessing steps:
     \item PyTorch \texttt{TensorDataset} and \texttt{DataLoader} were used for batching (batch size = 64).
 \end{itemize}
 
-\section*{Model Architectures}
+\section{Model Architectures}
 
 Several CNN architectures were explored:
 
@@ -56,7 +56,7 @@ Several CNN architectures were explored:
 
 In all cases, the output layer consisted of 10 neurons (for 10 classes).  
 
-\section*{Training Setup}
+\section{Training Setup}
 
 The models were trained for 10 epochs each using:
 \begin{itemize}
@@ -67,7 +67,7 @@ The models were trained for 10 epochs each using:
 
 Both training and testing losses/accuracies were recorded after each epoch.  
 
-\section*{Results and Visualization}
+\section{Results and Visualization}
 
 Figure~\ref{fig:plots} shows test accuracy and loss trends for the different variants.  
 The baseline model served as a reference point. Increasing filters generally improved performance, while larger kernels showed mixed results.  
@@ -101,7 +101,7 @@ Avg Pooling     & 0.310 & 1.13 \\
 \end{table}
 
 
-\section*{Conclusion}
+\section{Conclusion}
 
 This experiment demonstrated how CNN performance changes with architectural choices:
 \begin{itemize}
@@ -118,6 +118,9 @@ This hands-on exploration gave me a better understanding of how CNN design choic
 
 
 % --- Auto-generated Code Section ---\n\section{Code Implementation}
+
+\section{Code Implementation}
+
 \subsubsection*{Step 1: Load and preprocess dataset}
 \vspace{0.5cm}
 \begin{jupyterinput}
